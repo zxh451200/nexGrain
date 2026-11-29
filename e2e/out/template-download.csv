@@ -1,0 +1,2 @@
+﻿device_code,zone,warehouse,point_type,unit,protocol,address,range,interval,alarm_high
+TC-1,1区,1号仓,temperature,℃,RS485,reg=1,0~50,5m,40

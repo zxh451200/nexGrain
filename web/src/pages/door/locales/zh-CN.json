@@ -1,0 +1,31 @@
+{
+  "door": {
+    "menu": "仓门异动",
+    "description": "仓门开启、关闭等异动记录与状态跟踪",
+    "searchPlaceholder": "搜索仓房 / 仓门编号 / 异动类型",
+    "empty": "暂无异动记录",
+    "action": {
+      "add": "新增异动记录",
+      "edit": "编辑异动记录",
+      "ack": "确认",
+      "close": "闭环"
+    },
+    "status": {
+      "open": "待处置",
+      "acked": "已确认",
+      "closed": "已闭环"
+    },
+    "confirmAck": "确认该仓门异动？",
+    "confirmClose": "确认闭环该仓门异动？",
+    "field": {
+      "warehouse": "所在仓房",
+      "doorNo": "仓门编号",
+      "eventType": "异动类型",
+      "occurredAt": "发生时间",
+      "status": "状态"
+    },
+    "validation": {
+      "warehouseRequired": "所在仓房不能为空"
+    }
+  }
+}

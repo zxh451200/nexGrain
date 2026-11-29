@@ -1,0 +1,57 @@
+{
+  "patrol": {
+    "menu": "Smart Patrol",
+    "description": "Manage patrol tasks, routes, check items and anomaly reports",
+    "searchPlaceholder": "Search warehouse / route / assignee",
+    "empty": "No patrol tasks yet",
+    "tab": { "tasks": "Patrol Tasks", "templates": "Check Templates" },
+    "action": {
+      "add": "Add task",
+      "edit": "Edit task",
+      "start": "Start",
+      "finish": "Finish",
+      "detail": "Detail",
+      "report": "Report"
+    },
+    "form": { "description": "Fill in warehouse, route, assignee and scheduled time; start / finish in the detail dialog" },
+    "finish": {
+      "title": "Finish patrol",
+      "description": "Write the inspection conclusion for \"{{warehouse}}\" and finish this patrol",
+      "descriptionShort": "Write the inspection conclusion and finish this patrol"
+    },
+    "detail": { "title": "Patrol detail", "description": "Task info, check item records and anomaly reporting" },
+    "items": { "title": "Check items", "empty": "No check item records" },
+    "report": {
+      "title": "Anomaly report",
+      "done": "Reported {{n}} check item(s)",
+      "pointPlaceholder": "Select a check point",
+      "selectItems": "Tick check items",
+      "noItems": "No check items for this point",
+      "remarkPlaceholder": "Remark (optional)"
+    },
+    "field": {
+      "warehouse": "Warehouse",
+      "route": "Route",
+      "assignee": "Assignee",
+      "status": "Status",
+      "scheduledAt": "Scheduled at",
+      "startedAt": "Started at",
+      "finishedAt": "Finished at",
+      "findings": "Findings",
+      "point": "Check point",
+      "item": "Check item",
+      "result": "Result",
+      "remark": "Remark"
+    },
+    "placeholder": {
+      "warehouse": "e.g. No.1 flat warehouse",
+      "route": "e.g. East area route",
+      "assignee": "e.g. Zhang San",
+      "scheduledAt": "Pick scheduled time",
+      "findings": "Write the patrol conclusion"
+    },
+    "status": { "all": "All statuses", "pending": "Pending", "in_progress": "In progress", "done": "Done" },
+    "result": { "normal": "Normal", "abnormal": "Abnormal", "na": "N/A" },
+    "validation": { "warehouseRequired": "Warehouse is required" }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "grainqa": {
+    "menu": "粮情问答",
+    "description": "大模型粮情问答与自动报告处置建议",
+    "searchPlaceholder": "搜索标题或来源",
+    "empty": "暂无历史记录",
+    "action": {
+      "add": "新增记录",
+      "edit": "编辑记录",
+      "view": "查看详情"
+    },
+    "field": {
+      "title": "标题",
+      "question": "问题",
+      "answer": "回答",
+      "source": "来源",
+      "status": "状态"
+    },
+    "validation": {
+      "titleRequired": "标题不能为空"
+    },
+    "qa": {
+      "title": "粮情智能问答",
+      "placeholder": "请输入粮情问题，如：当前各仓粮温是否正常？",
+      "counter": "已输入 {{curr}}/{{max}} 字",
+      "ask": "提问",
+      "asking": "思考中…",
+      "quickLabel": "快捷提问",
+      "sources": "引用来源",
+      "model": "模型：{{model}}",
+      "aiDisabled": "AI 能力未启用，请联系管理员在系统设置中配置大模型后再使用问答功能。"
+    },
+    "quick": {
+      "temp": "当前各仓粮温是否正常？",
+      "alarm": "有哪些未闭环告警？",
+      "week": "本周需要注意什么？"
+    },
+    "advice": {
+      "open": "生成处置建议",
+      "title": "生成粮情处置建议",
+      "description": "选择报告周期，由大模型生成可执行的粮情处置建议。",
+      "period": "报告周期",
+      "periodWeek": "本周",
+      "periodMonth": "本月",
+      "generate": "生成建议",
+      "generating": "生成中…",
+      "result": "处置建议",
+      "copy": "复制",
+      "copied": "已复制到剪贴板",
+      "empty": "选择周期后点击「生成建议」即可获取处置建议。"
+    },
+    "detail": {
+      "title": "问答详情",
+      "description": "查看完整的问答内容与引用来源。"
+    }
+  }
+}

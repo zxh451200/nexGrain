@@ -1,0 +1,46 @@
+{
+  "workbench": {
+    "menu": "Operations Workbench",
+    "title": "Operations Workbench",
+    "description": "Grain-condition overview, to-dos and shortcuts tailored to your roles and permissions",
+    "welcome": "{{greeting}}, {{name}}",
+    "welcomeSub": "Here are the overview, to-dos and shortcuts relevant to your roles.",
+    "roles": "My roles",
+    "noRole": "No role assigned",
+    "greeting": {
+      "night": "Late night",
+      "morning": "Good morning",
+      "noon": "Good noon",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "overview": {
+      "title": "Grain Condition Overview",
+      "warehouses": "Warehouses",
+      "devices": "Devices",
+      "onlineDevices": "Devices online",
+      "alarmsToday": "Alarms today",
+      "stockTotal": "Total stock",
+      "avgGrainTemp": "Avg grain temp"
+    },
+    "board": {
+      "title": "My To-dos",
+      "empty": "No accessible modules",
+      "emptyDesc": "Ask an administrator to assign module permissions to your role."
+    },
+    "card": {
+      "alarm": "Alarms",
+      "patrolPending": "Patrols pending",
+      "patrolRunning": "Patrols in progress",
+      "workflow": "Approval tickets",
+      "regreport": "Regulatory reports",
+      "quality": "Quality records",
+      "quantity": "Quantity monitoring",
+      "pesticide": "Pesticide ledger",
+      "door": "Door events"
+    },
+    "quick": {
+      "title": "Shortcuts"
+    }
+  }
+}

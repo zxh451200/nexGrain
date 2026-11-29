@@ -1,0 +1,48 @@
+{
+  "masterdata": {
+    "menu": "主数据变更",
+    "description": "仓房、品种、货位等主数据与编码的变更申请、审批与留痕",
+    "searchPlaceholder": "搜索类别 / 编码 / 名称",
+    "empty": "暂无主数据变更记录",
+    "confirmApprove": "确认审批通过该变更申请？",
+    "confirmReject": "确认驳回该变更申请？",
+    "confirmApply": "确认应用该变更并写入生效时间？",
+    "action": {
+      "add": "新增变更申请",
+      "edit": "编辑变更申请",
+      "export": "导出",
+      "approve": "审批通过",
+      "reject": "驳回",
+      "apply": "生效应用"
+    },
+    "kind": {
+      "warehouse": "仓房",
+      "grain_type": "品种",
+      "position": "货位",
+      "department": "部门",
+      "other": "其它"
+    },
+    "status": {
+      "draft": "草稿",
+      "approved": "已审批",
+      "applied": "已生效",
+      "rejected": "已驳回"
+    },
+    "field": {
+      "kind": "主数据类别",
+      "code": "编码",
+      "name": "名称",
+      "oldValue": "变更前",
+      "newValue": "变更后",
+      "reason": "变更原因",
+      "status": "状态",
+      "effectiveAt": "生效时间",
+      "operator": "操作人"
+    },
+    "validation": {
+      "kindRequired": "主数据类别不能为空",
+      "codeRequired": "编码不能为空",
+      "nameRequired": "名称不能为空"
+    }
+  }
+}

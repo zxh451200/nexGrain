@@ -1,0 +1,33 @@
+{
+  "security": {
+    "menu": "消防安防",
+    "description": "消防安防管理",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增设施",
+      "edit": "编辑设施",
+      "trigger": "触发报警",
+      "ack": "确认",
+      "close": "闭环"
+    },
+    "status": {
+      "normal": "正常",
+      "alarm": "报警",
+      "acked": "已确认",
+      "closed": "已闭环"
+    },
+    "confirmTrigger": "确认该安防事件触发报警？",
+    "confirmAck": "确认该安防事件？",
+    "confirmClose": "确认闭环该安防事件？",
+    "field": {
+      "name": "设施名称",
+      "kind": "设施类型",
+      "location": "安装位置",
+      "status": "状态"
+    },
+    "validation": {
+      "nameRequired": "设施名称不能为空"
+    }
+  }
+}

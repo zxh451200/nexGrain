@@ -1,0 +1,131 @@
+{
+  "report": {
+    "menu": "Report Ledger",
+    "tab": {
+      "ledger": "Report Ledger",
+      "template": "Report Templates"
+    },
+    "description": "Manage report ledger",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add report",
+      "edit": "Edit report",
+      "export": "Export",
+      "generate": "Generate",
+      "generateOk": "Report generated"
+    },
+    "field": {
+      "title": "Report Title",
+      "kind": "Report Type",
+      "period": "Reporting Period",
+      "status": "Status",
+      "generatedAt": "Generated At"
+    },
+    "validation": {
+      "titleRequired": "Report title is required"
+    },
+    "template": {
+    "official": {
+      "open": "Official templates",
+      "export": "Export CSV",
+      "title": "Official templates (built-in, read-only)",
+      "hint": "The columns and data rules below are taken field-by-field from the 2020 Data Interconnection & Sharing Technical Specification, covering all 25 national upload interfaces of §7.1 (1101-1107 / 1201-1209 / 1301-1305 / 1401-1403 / 1501, source tables 7-2 to 7-26); use them to compare against the client's official templates.",
+      "source": "Data source",
+      "empty": "No official templates",
+      "colKey": "Field code",
+      "colTitle": "Field name",
+      "colType": "Type",
+      "colUnit": "Unit",
+      "colRequired": "Key/Required",
+      "colRule": "Data rule"
+    },
+      "title": "Report Templates",
+      "description": "Official table-sample reports: maintain name, code, report type, period and column definitions; built-in official templates provide field-level data rules for 25 regulatory upload samples (see Official templates)",
+      "searchPlaceholder": "Search template name / code",
+      "reportKindPlaceholder": "Report type",
+      "enabledAll": "All statuses",
+      "empty": "No report templates",
+      "add": "Add template",
+      "edit": "Edit template",
+      "preview": "Preview",
+      "exportCsv": "Export CSV",
+      "exportHint": "CSV exported (header + ledger rows)",
+      "exportPeriodHint": "Leave blank for all periods; format YYYY-MM",
+      "enabled": {
+        "on": "Enabled",
+        "off": "Disabled"
+      },
+      "field": {
+        "name": "Name",
+        "code": "Code",
+        "reportKind": "Report type",
+        "periodScope": "Period",
+        "version": "Version",
+        "enabled": "Enabled",
+        "updatedAt": "Updated At"
+      },
+      "type": {
+        "string": "Text",
+        "number": "Number",
+        "date": "Date",
+        "datetime": "Datetime"
+      },
+      "dialog": {
+        "basic": "Basic info",
+        "name": "Template name",
+        "code": "Template code",
+        "reportKind": "Report type",
+        "periodScope": "Period scope",
+        "periodPlaceholder": "day / month / quarter / year / custom",
+        "version": "Version",
+        "remark": "Remark",
+        "enabled": "Enabled",
+        "columns": "Column definitions",
+        "columnsHint": "Edit each column key / title / type / unit; saved as columns_json",
+        "addColumn": "Add column",
+        "removeColumn": "Remove column",
+        "columnRow": "Column {{n}}",
+        "columnKey": "Key",
+        "columnTitle": "Title",
+        "columnType": "Type",
+        "columnUnit": "Unit",
+        "source": "Data source",
+        "sourceHint": "Pick the _source that decides the data table; 19 built-in sources available",
+        "columnsAvailable": "Available columns: ",
+        "columnsMore": "and {{count}} more",
+        "columnsError": "Could not load column names",
+        "mapping": "Data source",
+        "mappingHint": "Pick the _source that decides the data table; 19 built-in sources available.",
+        "mappingPlaceholder": "{\"<column key>\": \"<data source>\"}",
+        "mappingTable": "Field mapping",
+        "mappingTableHint": "Left = template column key, right = a registered source column or the generic row_no; pick from the list or type your own.",
+        "mappingKey": "Column key",
+        "mappingValue": "Source column / key",
+        "mappingAdd": "Add mapping",
+        "mappingRemove": "Remove mapping",
+        "mappingEmpty": "No mapping yet; unmapped columns fall back to a same-named source column (empty string if absent).",
+        "mappingResidual": "{{count}} non-scalar mapping(s) are preserved as-is and can only be edited in the JSON below.",
+        "mappingJson": "Mapping JSON (advanced)",
+        "mappingJsonHint": "Two-way synced with the mapping table above; you may also paste JSON.",
+        "mappingJsonInvalid": "Invalid JSON: the table is paused until you fix it."
+      },
+      "previewDialog": {
+        "title": "Template preview",
+        "period": "Period",
+        "periodPlaceholder": "YYYY-MM",
+        "query": "Query",
+        "matched": "Matched {{count}} rows",
+        "emptyRows": "No matching rows for the current filter"
+      },
+      "validation": {
+        "nameRequired": "Template name is required",
+        "codeRequired": "Template code is required",
+        "reportKindRequired": "Report type is required",
+        "columnsRequired": "Add at least one column",
+        "columnKeyRequired": "Column {{n}} is missing a key",
+        "mappingInvalid": "Field mapping must be a valid JSON object"
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "screen": {
+    "menu": "Grain screen",
+    "description": "Overview of grain condition, stock and alarms",
+    "exit": "Exit screen",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "scene": {
+      "overview": "Depot overview",
+      "grain": "Grain condition",
+      "alarm": "Alarm handling",
+      "cockpit": "Executive cockpit"
+    },
+    "rotate": {
+      "play": "Start rotation",
+      "pause": "Pause rotation"
+    },
+    "kpi": {
+      "stock": "Total stock",
+      "stockHint": "All depots combined",
+      "warehouses": "Warehouses in use",
+      "warehousesHint": "Warehouses currently holding grain",
+      "alarms": "Open alarms",
+      "alarmsHint": "Including graded warnings",
+      "onlineRate": "Device online rate",
+      "onlineRateHint": "Collection channel health",
+      "avgTemp": "Average grain temp",
+      "avgTempHint": "Average across all depots",
+      "todayAlarms": "Today's alarms",
+      "todayAlarmsHint": "Triggered today",
+      "devices": "Devices",
+      "devicesHint": "Connected devices"
+    },
+    "chart": {
+      "tempTitle": "Grain temperature trend (last 7 days)",
+      "alarmTitle": "Alarm distribution",
+      "tempHumidityTitle": "Temperature & humidity (last 7 days)",
+      "gasTitle": "Gas concentration",
+      "warehouse1": "Warehouse 1",
+      "warehouse2": "Warehouse 2",
+      "warehouse3": "Warehouse 3",
+      "humidity": "Humidity (%)"
+    },
+    "cat": {
+      "temp": "Temperature",
+      "moisture": "Moisture",
+      "gas": "Gas",
+      "pest": "Pest",
+      "qty": "Quantity",
+      "video": "Video"
+    },
+    "gas": {
+      "o2": "O₂",
+      "co2": "CO₂",
+      "n2": "N₂",
+      "ph3": "PH₃"
+    },
+    "list": {
+      "title": "Recent alarms",
+      "empty": "No alarm records",
+      "count": "{{count}} in total",
+      "statusOpen": "Open",
+      "statusAcked": "Acknowledged",
+      "statusResolved": "Resolved"
+    },
+    "level": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "onlineRate": "Device online rate",
+    "demoNote": "Trend lines are demo data; real series come from the collection service once the point table is wired.",
+    "liveNote": "Trends derived from recent grain-condition records ({{count}} rows); demo series is shown when no data exists."
+  }
+}

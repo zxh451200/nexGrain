@@ -1,0 +1,56 @@
+{
+  "extensions": {
+    "menu": "Open-source & Licensing Ledger",
+    "description": "Answer in-system: rooted in open source, enough stars, any licensing risk, competitor / Xinchuang benchmarking.",
+    "hint": "To import licenses of installed plugins, go to System Management -> Plugin Management.",
+    "sourceNote": "Source: docs-biz/11 Open-source & Licensing Ledger and docs-biz/06 Deployment & Xinchuang; keep in sync on update.",
+    "searchPlaceholder": "Search component name / license",
+    "searchLabel": "Search by component name or license",
+    "empty": "No matching records",
+    "summary": "{{c}} components (adopted / evaluating), {{b}} banned",
+    "tab": {
+      "components": "Adopted components",
+      "banned": "Banned list (with alternatives)",
+      "xc": "Xinchuang & licensing conclusions"
+    },
+    "column": {
+      "name": "Component",
+      "kind": "Type",
+      "purpose": "Purpose",
+      "license": "License",
+      "commercial": "Commercial",
+      "stars": "Stars",
+      "status": "Status",
+      "repo": "Repo",
+      "reason": "Reason",
+      "alternative": "Alternative",
+      "item": "Dimension",
+      "target": "Target",
+      "responsibility": "Owner",
+      "current": "Status"
+    },
+    "kind": {
+      "runtime": "Runtime dependency",
+      "frontend": "Frontend library",
+      "capability": "Capability layer",
+      "engine": "Engine"
+    },
+    "commercial": {
+      "yes": "Allowed",
+      "caution": "Caution",
+      "no": "Forbidden"
+    },
+    "status": {
+      "adopted": "Adopted",
+      "evaluating": "Evaluating",
+      "banned": "Banned"
+    },
+    "resp": {
+      "framework": "Framework",
+      "user": "User area"
+    },
+    "license": {
+      "pending": "To verify"
+    }
+  }
+}

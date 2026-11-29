@@ -1,0 +1,20 @@
+[Unit]
+Description=nexGrain 粮情检测系统
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nexgrain
+WorkingDirectory=/opt/nexgrain
+ExecStart=/opt/nexgrain/bin/nexadmin-server
+Environment=NEXADMIN_CONFIG=/opt/nexgrain/config/config.yaml
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/nexgrain/data /opt/nexgrain/logs
+
+[Install]
+WantedBy=multi-user.target

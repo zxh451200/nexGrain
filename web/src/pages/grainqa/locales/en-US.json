@@ -1,0 +1,57 @@
+{
+  "grainqa": {
+    "menu": "Grain Q&A",
+    "description": "Ask the LLM about grain storage conditions and generate handling advice from reports",
+    "searchPlaceholder": "Search title or source",
+    "empty": "No history yet",
+    "action": {
+      "add": "Add record",
+      "edit": "Edit record",
+      "view": "View details"
+    },
+    "field": {
+      "title": "Title",
+      "question": "Question",
+      "answer": "Answer",
+      "source": "Source",
+      "status": "Status"
+    },
+    "validation": {
+      "titleRequired": "Title is required"
+    },
+    "qa": {
+      "title": "Grain Q&A Assistant",
+      "placeholder": "Ask a grain question, e.g. Are grain temperatures normal in all warehouses?",
+      "counter": "{{curr}}/{{max}} characters",
+      "ask": "Ask",
+      "asking": "Thinking…",
+      "quickLabel": "Quick questions",
+      "sources": "Sources",
+      "model": "Model: {{model}}",
+      "aiDisabled": "AI is not enabled. Ask an administrator to configure an LLM in system settings before using Q&A."
+    },
+    "quick": {
+      "temp": "Are grain temperatures normal in all warehouses?",
+      "alarm": "Which alarms are still open?",
+      "week": "What should I watch out for this week?"
+    },
+    "advice": {
+      "open": "Generate advice",
+      "title": "Generate handling advice",
+      "description": "Pick a reporting period and let the LLM generate actionable grain handling advice.",
+      "period": "Reporting period",
+      "periodWeek": "This week",
+      "periodMonth": "This month",
+      "generate": "Generate",
+      "generating": "Generating…",
+      "result": "Handling advice",
+      "copy": "Copy",
+      "copied": "Copied to clipboard",
+      "empty": "Choose a period and click Generate to get handling advice."
+    },
+    "detail": {
+      "title": "Q&A details",
+      "description": "View the full question, answer and cited sources."
+    }
+  }
+}

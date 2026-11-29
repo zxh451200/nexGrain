@@ -1,0 +1,76 @@
+{
+  "screen": {
+    "menu": "粮情大屏",
+    "description": "库区粮情、库存与报警总览",
+    "exit": "退出大屏",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "scene": {
+      "overview": "库区总览",
+      "grain": "粮情监测",
+      "alarm": "预警处置",
+      "cockpit": "领导驾驶舱"
+    },
+    "rotate": {
+      "play": "开始轮播",
+      "pause": "暂停轮播"
+    },
+    "kpi": {
+      "stock": "储粮总量",
+      "stockHint": "全库区合计",
+      "warehouses": "在用仓房",
+      "warehousesHint": "当前存粮仓房数",
+      "alarms": "未处置报警",
+      "alarmsHint": "含分级预警",
+      "onlineRate": "设备在线率",
+      "onlineRateHint": "采集通道健康度",
+      "avgTemp": "平均粮温",
+      "avgTempHint": "全库区均值",
+      "todayAlarms": "今日报警",
+      "todayAlarmsHint": "当日触发",
+      "devices": "采集设备",
+      "devicesHint": "已接入设备数"
+    },
+    "chart": {
+      "tempTitle": "粮温趋势（近7日）",
+      "alarmTitle": "报警分布",
+      "tempHumidityTitle": "温湿度趋势（近7日）",
+      "gasTitle": "气体浓度",
+      "warehouse1": "1号仓",
+      "warehouse2": "2号仓",
+      "warehouse3": "3号仓",
+      "humidity": "仓湿(%)"
+    },
+    "cat": {
+      "temp": "温度",
+      "moisture": "水分",
+      "gas": "气体",
+      "pest": "虫害",
+      "qty": "数量",
+      "video": "视频"
+    },
+    "gas": {
+      "o2": "O₂",
+      "co2": "CO₂",
+      "n2": "N₂",
+      "ph3": "PH₃"
+    },
+    "list": {
+      "title": "未处置报警",
+      "empty": "暂无报警记录",
+      "count": "共 {{count}} 条",
+      "statusOpen": "未处置",
+      "statusAcked": "已确认",
+      "statusResolved": "已处置"
+    },
+    "level": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "严重"
+    },
+    "onlineRate": "设备在线率",
+    "demoNote": "趋势曲线为演示数据；接入点表测点后由采集服务提供真实序列。",
+    "liveNote": "曲线取自粮情采集记录（最近 {{count}} 条）；无采集数据时显示演示序列。"
+  }
+}

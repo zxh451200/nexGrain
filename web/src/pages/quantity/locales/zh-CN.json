@@ -1,0 +1,40 @@
+{
+  "quantity": {
+    "menu": "数量监测",
+    "description": "仓房库存数量账实核对：账面数量、实测数量与偏差",
+    "searchPlaceholder": "搜索仓房",
+    "empty": "暂无数量记录",
+    "action": {
+      "add": "新增数量记录",
+      "edit": "编辑数量记录"
+    },
+    "field": {
+      "warehouse": "所在仓房",
+      "bookQty": "账面数量",
+      "measuredQty": "实测数量",
+      "deviation": "偏差",
+      "status": "状态"
+    },
+    "validation": {
+      "warehouseRequired": "所在仓房不能为空"
+    },
+    "status": {
+      "normal": "正常",
+      "abnormal": "异常"
+    },
+    "check": {
+      "action": "账实比对",
+      "title": "账实比对",
+      "description": "以实测数量核对账面数量，按容差判定是否疑似擅自动用。",
+      "confirm": "提交比对",
+      "tolerance": "容差（%）",
+      "toleranceInvalid": "容差需为数字",
+      "rate": "偏差率",
+      "normal": "容差内",
+      "abnormal": "超容差",
+      "hintNormal": "偏差率在容差内，无需触发预警。",
+      "hintAbnormal": "偏差率超出容差，已触发疑似擅自动用预警。",
+      "result": "比对结果"
+    }
+  }
+}

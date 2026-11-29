@@ -1,0 +1,71 @@
+{
+  "plugin": {
+    "menu": "Plugins"
+  },
+  "videolink": {
+    "params": {
+      "action": "Interop parameter list",
+      "title": "GB/T 28181 platform interop parameter list",
+      "description": "Platform interop parameters pending from the client (required by GB/T 28181-2022, grouped, all unconfirmed)",
+      "required": "Required",
+      "optional": "Optional",
+      "confirmed": "Confirmed",
+      "unconfirmed": "Pending client",
+      "empty": "No parameters",
+      "count": "{{count}} item(s)",
+      "field": { "key": "Parameter key", "basis": "Basis", "example": "Example" }
+    }
+  },
+  "jobs": {
+    "type": {
+      "stock.export": "Stock ledger export",
+      "base.export": "Base archive export",
+      "device.export": "Device ledger export",
+      "quality.export": "Quality inspection export",
+      "report.export": "Report ledger export",
+      "calib.export": "Calibration ledger export",
+      "safety.export": "Safety record export",
+      "pesticide.export": "Pesticide ledger export",
+      "duty.export": "Duty ledger export",
+      "energy.export": "Energy ledger export",
+      "emergency.export": "Emergency training ledger export",
+      "masterdata.export": "Master data change export"
+    }
+  },
+  "report": {
+    "template": {
+      "official": {
+        "compare": {
+          "title": "Compare sealed official version",
+          "hint": "When the client's sealed official templates arrive, transcribe / OCR them into a CSV (with interface number / field code / Chinese name columns) and paste it here to compare field-by-field against the 25 built-in official templates; read-only, not persisted, not audited.",
+          "pasteLabel": "Client sealed-file CSV / field rows",
+          "placeholder": "Paste the client's exported CSV, e.g.:\ninterface,code,name\n1101,dwdm,单位代码",
+          "run": "Compare",
+          "invalid": "The CSV could not be parsed or has no comparable fields; please check and retry",
+          "summary": "{{tables}} templates and {{fields}} fields compared; {{ok}} matched, {{diff}} differ",
+          "colCode": "Field code",
+          "colOurName": "Our name",
+          "colTheirName": "Client name",
+          "colStatus": "Status",
+          "noDiff": "No differences",
+          "group": {
+            "matched": "Matched",
+            "nameDiff": "Name differs",
+            "missingInOur": "Client only",
+            "extraInOurs": "Ours only"
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "security": {
+      "times": "{{count}} times",
+      "minutes": "{{count}} minutes",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes"
+    }
+  }
+}

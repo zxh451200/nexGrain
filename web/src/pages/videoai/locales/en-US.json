@@ -1,0 +1,31 @@
+{
+  "videoai": {
+    "menu": "Video Analytics",
+    "description": "Manage video analytics",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add analytics record",
+      "edit": "Edit analytics record",
+      "accept": "Confirm as real",
+      "ignore": "Ignore"
+    },
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "ignored": "Ignored"
+    },
+    "confirmAccept": "Confirm this video AI event as a real alarm?",
+    "confirmIgnore": "Ignore this video AI event?",
+    "field": {
+      "channel": "Channel",
+      "behavior": "Behavior",
+      "level": "Alert Level",
+      "occurredAt": "Occurred At",
+      "status": "Status"
+    },
+    "validation": {
+      "channelRequired": "Channel is required"
+    }
+  }
+}

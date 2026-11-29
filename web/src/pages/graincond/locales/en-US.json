@@ -1,0 +1,126 @@
+{
+  "graincond": {
+    "menu": "Grain Condition",
+    "description": "Grain condition readings such as temperature, humidity, and CO2 by warehouse",
+    "searchPlaceholder": "Search by point, warehouse, or metric",
+    "empty": "No grain condition records",
+    "action": {
+      "add": "Add grain condition record",
+      "edit": "Edit grain condition record",
+      "collect": "Simulate collect",
+      "collectOk": "Simulated collection done: source {{source}}, {{count}} rows stored"
+    },
+    "collectors": {
+      "title": "Collectors / drivers",
+      "hint": "P0 uses a simulator: it never touches real devices and only produces sample readings. P1 drivers (modbus / mqtt / rs485 / serial) need points imported in the Device Point Table first; the number after a badge is that driver's available point count."
+    },
+    "series": {
+      "title": "Grain condition trend",
+      "hint": "Load the time series from history by warehouse / metric / time window (empty means all, up to 200 points).",
+      "range": "Range: {{range}}",
+      "warehouse": "Warehouse",
+      "warehousePlaceholder": "e.g. 1号仓",
+      "metric": "Metric",
+      "metricPlaceholder": "e.g. temperature",
+      "from": "From",
+      "to": "To",
+      "query": "Query",
+      "reset": "Reset"
+    },
+    "forecast": {
+      "title": "Grain condition forecast",
+      "hint": "Linearly extrapolate the history by warehouse / metric / horizon (1-48, default 6) / step (e.g. 30m, 1h), and show mold / pest / condensation risks and handling advice for the forecast period.",
+      "warehouse": "Warehouse",
+      "warehousePlaceholder": "e.g. 1号仓",
+      "metric": "Metric",
+      "metricPlaceholder": "e.g. temperature",
+      "horizon": "Horizon",
+      "horizonPlaceholder": "1-48, default 6",
+      "step": "Step",
+      "stepPlaceholder": "e.g. 1h / 30m",
+      "query": "Query",
+      "reset": "Reset",
+      "trend": {
+        "rising": "Rising",
+        "falling": "Falling",
+        "flat": "Flat"
+      },
+      "risk": {
+        "mold": "Mold risk",
+        "pest": "Pest risk",
+        "condensation": "Condensation risk"
+      },
+      "level": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+      },
+      "advice": {
+        "title": "Advice",
+        "empty": "—"
+      }
+    },    "metric": {
+      "temperature": "Temperature",
+      "moisture": "Moisture",
+      "humidity": "Humidity",
+      "co2": "CO2",
+      "ph3": "Phosphine"
+    },
+    "field": {
+      "name": "Point name",
+      "warehouse": "Warehouse",
+      "metric": "Metric",
+      "value": "Value",
+      "unit": "Unit",
+      "collectedAt": "Collected at"
+    },
+    "validation": {
+      "nameRequired": "Point name is required"
+    },
+    "dataqa": {
+      "action": "Data quality",
+      "title": "Collection data quality check",
+      "description": "Spot-check collection readings: missing / out of range / frozen / abrupt / clock skew (time sync) / time order. Read-only, nothing is stored.",
+      "runSample": "Check sample set",
+      "runCurrent": "Check current page",
+      "source": {
+        "sample": "Sample point set",
+        "current": "Current page records"
+      },
+      "checkedAt": "Checked at: {{at}}",
+      "spec": {
+        "title": "Check specification",
+        "thresholds": "Thresholds: clock skew ≤ {{skew}} s, stale ≤ {{stale}} s"
+      },
+      "summary": {
+        "title": "Summary",
+        "total": "Total",
+        "ok": "OK",
+        "missing": "Missing",
+        "outOfRange": "Out of range",
+        "frozen": "Frozen",
+        "abrupt": "Abrupt",
+        "clockSkew": "Clock skew",
+        "timeOrder": "Order/dup"
+      },
+      "findings": {
+        "title": "Findings",
+        "empty": "No problems found",
+        "row": "#{{index}} {{name}}"
+      },
+      "severity": {
+        "error": "Error",
+        "warn": "Warn"
+      },
+      "code": {
+        "missing": "Missing",
+        "out_of_range": "Out of range",
+        "frozen": "Frozen",
+        "abrupt": "Abrupt",
+        "clock_skew": "Clock skew",
+        "time_order": "Order/dup"
+      }
+    }
+  }
+}

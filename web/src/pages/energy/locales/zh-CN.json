@@ -1,0 +1,61 @@
+{
+  "energy": {
+    "menu": "能耗碳排",
+    "description": "粮食仓储能耗登记与碳排放估算（只做台账与估算，不含设备控制）",
+    "searchPlaceholder": "搜索仓房、计量点、备注",
+    "empty": "暂无能耗记录",
+    "action": {
+      "add": "新增能耗记录",
+      "edit": "编辑能耗记录",
+      "export": "导出"
+    },
+    "field": {
+      "warehouse": "仓房/库区",
+      "meter": "计量点/表号",
+      "kind": "能耗类型",
+      "value": "用量",
+      "unit": "计量单位",
+      "periodStart": "开始日期",
+      "periodEnd": "结束日期",
+      "cost": "费用（元）",
+      "remark": "备注"
+    },
+    "kind": {
+      "all": "全部类型",
+      "electricity": "电",
+      "water": "水",
+      "gas": "天然气",
+      "steam": "蒸汽",
+      "diesel": "柴油"
+    },
+    "filter": {
+      "warehouse": "仓房/库区",
+      "warehousePlaceholder": "仓房或库区",
+      "dateRange": "统计日期"
+    },
+    "stat": {
+      "co2e": "碳排放总量",
+      "co2eHint": "tCO₂e",
+      "electricity": "总电耗",
+      "cost": "总费用",
+      "costHint": "元",
+      "energyPerStock": "单位储粮能耗",
+      "energyPerStockHint": "kW·h/t"
+    },
+    "chart": {
+      "title": "能耗与碳排月度趋势",
+      "value": "折算用量",
+      "co2e": "碳排放（tCO₂e）"
+    },
+    "carbonNote": "碳排放因子为示例值（电 0.5703 kgCO₂e/kW·h、水 0.344 kgCO₂e/t、天然气 2.1622 kgCO₂e/m³、蒸汽 300 kgCO₂e/t、柴油 2.66 kgCO₂e/L），正式需按当地电网因子与燃气/热力系数校准。",
+    "unitHint": "默认单位：{{unit}}",
+    "stockHint": "储粮 {{amount}} t",
+    "validation": {
+      "warehouseRequired": "请填写仓房/库区",
+      "kindRequired": "请选择能耗类型",
+      "valueInvalid": "用量需为不小于 0 的数字",
+      "costInvalid": "费用需为不小于 0 的数字",
+      "periodInvalid": "结束日期不能早于开始日期"
+    }
+  }
+}

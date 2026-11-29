@@ -1,0 +1,66 @@
+{
+  "safety": {
+    "menu": "Safety Production",
+    "description": "Closed-loop management of safety items, hidden-trouble inspection and dual prevention",
+    "searchPlaceholder": "Search title / category / level / status",
+    "empty": "No safety records",
+    "action": {
+      "add": "New safety item",
+      "edit": "Edit safety item",
+      "export": "Export",
+      "close": "Close out",
+      "approve": "Approve"
+    },
+    "status": {
+      "open": "Open",
+      "closed": "Closed",
+      "approved": "Approved"
+    },
+    "confirmClose": "Close out this safety item?",
+    "confirmApprove": "Approve this safety item?",
+    "field": {
+      "title": "Title",
+      "category": "Category",
+      "level": "Level",
+      "status": "Status"
+    },
+    "validation": {
+      "titleRequired": "Title is required"
+    },
+    "hazard": {
+      "ledger": "Hazard ledger",
+      "empty": "No hazards",
+      "add": "New hazard",
+      "field": {
+        "title": "Hazard title",
+        "hazardType": "Hazard type",
+        "level": "Hazard level",
+        "location": "Location",
+        "description": "Description",
+        "measure": "Rectification measure",
+        "owner": "Owner",
+        "dueAt": "Due date",
+        "status": "Status",
+        "foundAt": "Found at"
+      },
+      "status": {
+        "open": "To rectify",
+        "rectified": "Rectified",
+        "verified": "Verified",
+        "closed": "Closed"
+      },
+      "action": {
+        "ledger": "Hazard ledger",
+        "rectify": "Rectify",
+        "verify": "Verify",
+        "close": "Close out"
+      },
+      "confirmRectify": "Mark this hazard as rectified?",
+      "confirmVerify": "Verify this hazard?",
+      "confirmClose": "Close out this hazard?",
+      "validation": {
+        "titleRequired": "Hazard title is required"
+      }
+    }
+  }
+}

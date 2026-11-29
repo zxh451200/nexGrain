@@ -1,0 +1,70 @@
+{
+  "base": {
+    "menu": "Warehouse Archive",
+    "description": "Basic archives for storage zones and warehouses",
+    "searchPlaceholder": "Search by warehouse, zone, or grain type",
+    "empty": "No warehouse archives",
+    "action": {
+      "add": "Add warehouse",
+      "edit": "Edit warehouse",
+      "export": "Export",
+      "enable": "Enable",
+      "disable": "Disable"
+    },
+    "status": {
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    },
+    "confirmEnable": "Enable this warehouse?",
+    "confirmDisable": "Disable this warehouse?",
+    "field": {
+      "name": "Warehouse name",
+      "zone": "Storage zone",
+      "grainType": "Grain type",
+      "capacity": "Capacity",
+      "status": "Status",
+      "kqdm": "Zone code",
+      "cfdm": "Warehouse code",
+      "ajdh": "Bay code",
+      "hwdm": "Slot code",
+      "xzqh": "Admin division",
+      "jd": "Longitude",
+      "wd": "Latitude",
+      "cflx": "Warehouse type",
+      "cfzt": "Warehouse status"
+    },
+    "validation": {
+      "nameRequired": "Warehouse name is required"
+    },
+    "code": {
+      "title": "Code generator",
+      "description": "Generate zone / warehouse / bay / slot codes from the enterprise code and sequence numbers per LS/T 1714-2018",
+      "open": "Code generator",
+      "modeTitle": "Code standard",
+      "modeHint": "Two generations: LS/T 1714-2018 original and the 2020 reporting interface (only the warehouse segment width differs)",
+      "mode": {
+        "ls-t-1714": "LS/T 1714-2018",
+        "interface-2020": "2020 reporting interface"
+      },
+      "inputTitle": "Input",
+      "field": {
+        "enterprise": "Enterprise code",
+        "area": "Zone sequence",
+        "house": "Warehouse sequence",
+        "room": "Bay sequence",
+        "location": "Slot sequence"
+      },
+      "ph": {
+        "enterprise": "18-digit unified social credit code, e.g. 91110000MA0123456X"
+      },
+      "resultTitle": "Result",
+      "resultEmpty": "Enter the enterprise code and all sequence numbers",
+      "calculating": "Calculating…",
+      "length": "{{n}} chars",
+      "lengthLine": "Zone {{area}} / Warehouse {{house}} / Bay {{room}} / Slot {{location}} chars",
+      "specTitle": "Specification",
+      "differences": "Differences between generations",
+      "openItems": "Open items (pending client)"
+    }
+  }
+}

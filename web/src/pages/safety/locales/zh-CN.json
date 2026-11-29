@@ -1,0 +1,66 @@
+{
+  "safety": {
+    "menu": "安全生产",
+    "description": "安全生产事项、隐患排查与双重预防的闭环管理",
+    "searchPlaceholder": "搜索事项标题 / 类别 / 等级 / 状态",
+    "empty": "暂无安全记录",
+    "action": {
+      "add": "新增安全事项",
+      "edit": "编辑安全事项",
+      "export": "导出",
+      "close": "闭环",
+      "approve": "审批"
+    },
+    "status": {
+      "open": "待处理",
+      "closed": "已闭环",
+      "approved": "已审批"
+    },
+    "confirmClose": "确认闭环该安全事项？",
+    "confirmApprove": "确认审批通过该安全事项？",
+    "field": {
+      "title": "事项标题",
+      "category": "类别",
+      "level": "等级",
+      "status": "状态"
+    },
+    "validation": {
+      "titleRequired": "事项标题不能为空"
+    },
+    "hazard": {
+      "ledger": "隐患排查台账",
+      "empty": "暂无隐患记录",
+      "add": "新增隐患",
+      "field": {
+        "title": "隐患标题",
+        "hazardType": "隐患类型",
+        "level": "隐患等级",
+        "location": "部位",
+        "description": "描述",
+        "measure": "整改措施",
+        "owner": "责任人",
+        "dueAt": "整改期限",
+        "status": "状态",
+        "foundAt": "发现时间"
+      },
+      "status": {
+        "open": "待整改",
+        "rectified": "已整改",
+        "verified": "已验收",
+        "closed": "已闭环"
+      },
+      "action": {
+        "ledger": "隐患台账",
+        "rectify": "整改",
+        "verify": "验收",
+        "close": "闭环"
+      },
+      "confirmRectify": "确认将该隐患标记为已整改？",
+      "confirmVerify": "确认验收通过该隐患？",
+      "confirmClose": "确认闭环该隐患？",
+      "validation": {
+        "titleRequired": "隐患标题不能为空"
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "graincond": {
+    "menu": "粮情检测",
+    "description": "仓房温湿度、CO2 等粮情指标检测记录",
+    "searchPlaceholder": "搜索测点 / 仓房 / 检测指标",
+    "empty": "暂无粮情记录",
+    "action": {
+      "add": "新增粮情记录",
+      "edit": "编辑粮情记录",
+      "collect": "模拟采集",
+      "collectOk": "模拟采集完成：来源 {{source}}，落库 {{count}} 条"
+    },
+    "collectors": {
+      "title": "采集器 / 驱动",
+      "hint": "P0 为模拟采集器（simulator）：不接真实设备，仅产出示例读数并落库。P1 驱动（modbus / mqtt / rs485 / serial）需先在「设备点表」导入测点，徽标后的数字为该驱动的可用测点数。"
+    },
+    "series": {
+      "title": "粮情趋势",
+      "hint": "按仓房 / 指标 / 时间窗从历史采集记录取曲线序列（不填则取全部，最多 200 条）。",
+      "range": "数据区间：{{range}}",
+      "warehouse": "仓房",
+      "warehousePlaceholder": "如 1号仓",
+      "metric": "检测指标",
+      "metricPlaceholder": "如 temperature",
+      "from": "起始时间",
+      "to": "结束时间",
+      "query": "查询",
+      "reset": "重置"
+    },
+    "forecast": {
+      "title": "粮情趋势预测",
+      "hint": "按仓房 / 指标 / 预测步数（1-48，缺省 6）/ 步长（如 30m、1h）对历史序列做线性外推，并给出预测期末霉变 / 虫害 / 结露风险与处置建议。",
+      "warehouse": "仓房",
+      "warehousePlaceholder": "如 1号仓",
+      "metric": "检测指标",
+      "metricPlaceholder": "如 temperature",
+      "horizon": "预测步数",
+      "horizonPlaceholder": "1-48，缺省 6",
+      "step": "步长",
+      "stepPlaceholder": "如 1h / 30m",
+      "query": "查询",
+      "reset": "重置",
+      "trend": {
+        "rising": "上升",
+        "falling": "下降",
+        "flat": "平稳"
+      },
+      "risk": {
+        "mold": "霉变风险",
+        "pest": "虫害风险",
+        "condensation": "结露风险"
+      },
+      "level": {
+        "low": "低",
+        "medium": "中",
+        "high": "高",
+        "critical": "严重"
+      },
+      "advice": {
+        "title": "处置建议",
+        "empty": "—"
+      }
+    },    "metric": {
+      "temperature": "粮温",
+      "moisture": "水分",
+      "humidity": "仓湿",
+      "co2": "二氧化碳",
+      "ph3": "磷化氢"
+    },
+    "field": {
+      "name": "测点名称",
+      "warehouse": "所在仓房",
+      "metric": "检测指标",
+      "value": "检测值",
+      "unit": "单位",
+      "collectedAt": "采集时间"
+    },
+    "validation": {
+      "nameRequired": "测点名称不能为空"
+    },
+    "dataqa": {
+      "action": "数据质量",
+      "title": "采集数据质量校验",
+      "description": "对采集读数做体检：缺失 / 超量程 / 冻结 / 跳变 / 时钟偏移（时间同步）/ 乱序重复。只读，不落库。",
+      "runSample": "体检样例集",
+      "runCurrent": "体检当前页",
+      "source": {
+        "sample": "样例点集",
+        "current": "当前页记录"
+      },
+      "checkedAt": "体检时间：{{at}}",
+      "spec": {
+        "title": "质检口径",
+        "thresholds": "阈值：时钟偏移 ≤ {{skew}} 秒、陈旧 ≤ {{stale}} 秒"
+      },
+      "summary": {
+        "title": "体检汇总",
+        "total": "合计",
+        "ok": "正常",
+        "missing": "缺失",
+        "outOfRange": "超量程",
+        "frozen": "冻结",
+        "abrupt": "跳变",
+        "clockSkew": "时钟偏移",
+        "timeOrder": "乱序/重复"
+      },
+      "findings": {
+        "title": "发现明细",
+        "empty": "未发现问题",
+        "row": "#{{index}} {{name}}"
+      },
+      "severity": {
+        "error": "错误",
+        "warn": "警告"
+      },
+      "code": {
+        "missing": "缺失",
+        "out_of_range": "超量程",
+        "frozen": "冻结",
+        "abrupt": "跳变",
+        "clock_skew": "时钟偏移",
+        "time_order": "乱序/重复"
+      }
+    }
+  }
+}

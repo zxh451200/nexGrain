@@ -1,0 +1,101 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "概览"
+			}
+		},
+		{
+			"path": "pages/grain/grain",
+			"style": {
+				"navigationBarTitleText": "粮情"
+			}
+		},
+		{
+			"path": "pages/grain/detail",
+			"style": {
+				"navigationBarTitleText": "仓房粮情"
+			}
+		},
+		{
+			"path": "pages/alarm/alarm",
+			"style": {
+				"navigationBarTitleText": "报警中心"
+			}
+		},
+		{
+			"path": "pages/alarm/detail",
+			"style": {
+				"navigationBarTitleText": "报警详情"
+			}
+		},
+		{
+			"path": "pages/patrol/patrol",
+			"style": {
+				"navigationBarTitleText": "巡仓任务"
+			}
+		},
+		{
+			"path": "pages/patrol/report",
+			"style": {
+				"navigationBarTitleText": "巡仓上报"
+			}
+		},
+		{
+			"path": "pages/approve/approve",
+			"style": {
+				"navigationBarTitleText": "审批待办"
+			}
+		},
+		{
+			"path": "pages/approve/detail",
+			"style": {
+				"navigationBarTitleText": "审批详情"
+			}
+		},
+		{
+			"path": "pages/mine/mine",
+			"style": {
+				"navigationBarTitleText": "我的"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		}
+	],
+	"tabBar": {
+		"color": "#8a9299",
+		"selectedColor": "#1f7a3f",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "black",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"text": "概览"
+			},
+			{
+				"pagePath": "pages/grain/grain",
+				"text": "粮情"
+			},
+			{
+				"pagePath": "pages/alarm/alarm",
+				"text": "报警"
+			},
+			{
+				"pagePath": "pages/mine/mine",
+				"text": "我的"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "nexGrain 粮情检测",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#f5f6f8"
+	}
+}

@@ -1,0 +1,34 @@
+{
+  "emergency": {
+    "menu": "Emergency Drill & Training",
+    "description": "Emergency drill and safety training records: type, planned and actual time, host, participants, location, and result",
+    "searchPlaceholder": "Search by type, title, host, or location",
+    "empty": "No drill or training records",
+    "confirmComplete": "Record the completion time for this drill / training?",
+    "action": {
+      "add": "Add drill / training",
+      "edit": "Edit drill / training",
+      "export": "Export",
+      "complete": "Complete"
+    },
+    "type": {
+      "drill": "Emergency drill",
+      "training": "Safety training"
+    },
+    "field": {
+      "type": "Type",
+      "title": "Title",
+      "planAt": "Planned at",
+      "actualAt": "Completed at",
+      "host": "Host",
+      "participants": "Participants",
+      "location": "Location",
+      "result": "Result",
+      "note": "Notes"
+    },
+    "validation": {
+      "typeRequired": "Type is required",
+      "titleRequired": "Title is required"
+    }
+  }
+}

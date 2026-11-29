@@ -1,0 +1,10 @@
+# 用户区后端文案覆盖/扩充（升级不覆盖）：按 key 与框架 core/i18n/locales 深合并，同名 key 覆盖。
+error:
+  regreport:
+    upload_failed: 上报失败，记录已置为 failed 并加入重试队列
+  control:
+    dispatch_failed: 下发失败，任务已置为 failed 并将按退避自动重试
+  videolink:
+    probe_failed: 信令探测失败，记录已置为 failed 并写入 lastProbeMessage
+  report:
+    compare_invalid: 甲方盖章件 CSV 无法解析或没有可比对字段，请检查后重试

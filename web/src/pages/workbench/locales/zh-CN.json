@@ -1,0 +1,46 @@
+{
+  "workbench": {
+    "menu": "业务工作台",
+    "title": "业务工作台",
+    "description": "按你的角色与权限聚合粮情概览、待办与快捷入口",
+    "welcome": "{{greeting}}，{{name}}",
+    "welcomeSub": "下面是与你的角色相关的概览、待办与快捷入口。",
+    "roles": "我的角色",
+    "noRole": "未分配角色",
+    "greeting": {
+      "night": "夜深了",
+      "morning": "早上好",
+      "noon": "中午好",
+      "afternoon": "下午好",
+      "evening": "晚上好"
+    },
+    "overview": {
+      "title": "粮情概览",
+      "warehouses": "在管仓房",
+      "devices": "设备总数",
+      "onlineDevices": "在线设备",
+      "alarmsToday": "今日告警",
+      "stockTotal": "在库数量",
+      "avgGrainTemp": "平均粮温"
+    },
+    "board": {
+      "title": "我的待办",
+      "empty": "暂无可访问的业务模块",
+      "emptyDesc": "请联系管理员为你的角色分配模块权限。"
+    },
+    "card": {
+      "alarm": "告警记录",
+      "patrolPending": "待执行巡仓",
+      "patrolRunning": "进行中巡仓",
+      "workflow": "审批工单",
+      "regreport": "监管上报",
+      "quality": "质检记录",
+      "quantity": "数量监测",
+      "pesticide": "药剂台账",
+      "door": "仓门异动"
+    },
+    "quick": {
+      "title": "快捷入口"
+    }
+  }
+}

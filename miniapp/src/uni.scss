@@ -1,0 +1,6 @@
+/**
+ * uni.scss —— 全局样式变量入口。
+ * uni-app 会把本文件自动注入到每个 <style lang="scss"> 中，
+ * 因此这里只做 @import，让页面/组件直接使用 theme.scss 的语义变量。
+ */
+@import '@/theme.scss';

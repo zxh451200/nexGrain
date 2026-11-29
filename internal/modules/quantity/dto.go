@@ -1,0 +1,36 @@
+package quantity
+
+import (
+	"time"
+
+	"nextgrain--git/pkg/idgen"
+)
+
+// View 是接口返回的表示（ID 一律是字符串）。
+type View struct {
+	ID          idgen.ID  `json:"id"`
+	Warehouse   string    `json:"warehouse"`
+	BookQty     float64   `json:"bookQty"`
+	MeasuredQty float64   `json:"measuredQty"`
+	Deviation   float64   `json:"deviation"`
+	Status      string    `json:"status"`
+	CreatedAt   time.Time `json:"createdAt"`
+	UpdatedAt   time.Time `json:"updatedAt"`
+}
+
+// Form 是新增 / 修改的请求体。
+type Form struct {
+	Warehouse   string  `json:"warehouse" binding:"required,max=255"`
+	BookQty     float64 `json:"bookQty"`
+	MeasuredQty float64 `json:"measuredQty"`
+	Deviation   float64 `json:"deviation"`
+	Status      string  `json:"status" binding:"max=255"`
+}
+
+// ListQuery 是列表查询条件；Filters 的键是固定的列名（来自生成代码，不来自请求）。
+type ListQuery struct {
+	Keyword  string
+	Filters  map[string]any
+	Page     int
+	PageSize int
+}

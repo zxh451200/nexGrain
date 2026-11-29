@@ -1,0 +1,40 @@
+{
+  "quantity": {
+    "menu": "Quantity Monitoring",
+    "description": "Book vs. measured stock quantity reconciliation with deviation",
+    "searchPlaceholder": "Search by warehouse",
+    "empty": "No quantity records",
+    "action": {
+      "add": "Add quantity record",
+      "edit": "Edit quantity record"
+    },
+    "field": {
+      "warehouse": "Warehouse",
+      "bookQty": "Book quantity",
+      "measuredQty": "Measured quantity",
+      "deviation": "Deviation",
+      "status": "Status"
+    },
+    "validation": {
+      "warehouseRequired": "Warehouse is required"
+    },
+    "status": {
+      "normal": "Normal",
+      "abnormal": "Abnormal"
+    },
+    "check": {
+      "action": "Reconcile",
+      "title": "Book vs. measured reconciliation",
+      "description": "Check the book quantity against the measured quantity and flag suspected unauthorized use by tolerance.",
+      "confirm": "Submit",
+      "tolerance": "Tolerance (%)",
+      "toleranceInvalid": "Tolerance must be a number",
+      "rate": "Deviation rate",
+      "normal": "Within tolerance",
+      "abnormal": "Over tolerance",
+      "hintNormal": "Deviation rate is within tolerance; no alert needed.",
+      "hintAbnormal": "Deviation rate exceeds tolerance; a suspected unauthorized-use alert is triggered.",
+      "result": "Result"
+    }
+  }
+}

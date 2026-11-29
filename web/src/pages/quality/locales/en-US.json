@@ -1,0 +1,38 @@
+{
+  "quality": {
+    "menu": "Quality Inspection",
+    "description": "Grain sample quality inspection: moisture, grade, and result",
+    "searchPlaceholder": "Search by sample no., grain type, or grade",
+    "empty": "No quality records",
+    "action": {
+      "add": "Add quality record",
+      "edit": "Edit quality record",
+      "export": "Export"
+    },
+    "field": {
+      "sampleNo": "Sample No.",
+      "grainType": "Grain type",
+      "moisture": "Moisture",
+      "grade": "Grade",
+      "result": "Result",
+      "sampledAt": "Sampled at"
+    },
+    "validation": {
+      "sampleNoRequired": "Sample No. is required"
+    },
+    "dispose": {
+      "action": "Dispose",
+      "title": "Disposition of nonconforming sample",
+      "description": "Choose a disposition and submit; a tamper-proof seal is recorded at the same time.",
+      "confirm": "Submit disposition",
+      "result": "Disposition",
+      "current": "Current result",
+      "done": "Disposed, seal version v{{version}}"
+    },
+    "disposition": {
+      "qualified": "Qualified",
+      "degraded": "Downgraded",
+      "rejected": "Rejected"
+    }
+  }
+}

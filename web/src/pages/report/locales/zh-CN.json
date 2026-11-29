@@ -1,0 +1,131 @@
+{
+  "report": {
+    "menu": "报表台账",
+    "tab": {
+      "ledger": "报表台账",
+      "template": "表样模板"
+    },
+    "description": "报表台账管理",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增报表",
+      "edit": "编辑报表",
+      "export": "导出",
+      "generate": "生成报表",
+      "generateOk": "报表已生成"
+    },
+    "field": {
+      "title": "报表标题",
+      "kind": "报表类型",
+      "period": "统计周期",
+      "status": "状态",
+      "generatedAt": "生成时间"
+    },
+    "validation": {
+      "titleRequired": "报表标题不能为空"
+    },
+    "template": {
+    "official": {
+      "open": "官方表样",
+      "export": "导出 CSV",
+      "title": "官方表样（内置只读）",
+      "hint": "下列列定义与取数口径逐字段取自 2020《粮食和物资储备管理平台 数据互通共享技术规范（非涉密数据部分）》接口字段表，覆盖 2020 规范 §7.1 省级平台向国家平台上传的全部 25 个数据接口（1101~1107 / 1201~1209 / 1301~1305 / 1401~1403 / 1501，原表 7-2 ~ 7-26），供与甲方正式表样比对；正式表样到位后可据此调整。",
+      "source": "取数源",
+      "empty": "暂无官方表样",
+      "colKey": "字段标识",
+      "colTitle": "字段名称",
+      "colType": "类型",
+      "colUnit": "单位",
+      "colRequired": "主键/必填",
+      "colRule": "取数口径"
+    },
+      "title": "表样模板",
+      "description": "官方表样报表：维护表样名称、编码、适用类型、周期与列定义；内置官方表样提供 25 个监管上报表样的逐字段取数口径（见「官方表样」）",
+      "searchPlaceholder": "搜索表样名称 / 编码",
+      "reportKindPlaceholder": "适用报表类型",
+      "enabledAll": "全部状态",
+      "empty": "暂无表样模板",
+      "add": "新增表样",
+      "edit": "编辑表样",
+      "preview": "预览",
+      "exportCsv": "导出 CSV",
+      "exportHint": "已导出 CSV（表头 + 台账数据行）",
+      "exportPeriodHint": "留空表示不限期间；格式 YYYY-MM",
+      "enabled": {
+        "on": "启用",
+        "off": "停用"
+      },
+      "field": {
+        "name": "表样名称",
+        "code": "编码",
+        "reportKind": "适用类型",
+        "periodScope": "周期",
+        "version": "版本",
+        "enabled": "启用",
+        "updatedAt": "更新时间"
+      },
+      "type": {
+        "string": "文本",
+        "number": "数值",
+        "date": "日期",
+        "datetime": "日期时间"
+      },
+      "dialog": {
+        "basic": "基本信息",
+        "name": "表样名称",
+        "code": "表样编码",
+        "reportKind": "适用报表类型",
+        "periodScope": "周期口径",
+        "periodPlaceholder": "day / month / quarter / year / 自定义",
+        "version": "表样版本",
+        "remark": "备注",
+        "enabled": "启用",
+        "columns": "列定义",
+        "columnsHint": "逐行填写列 key / 标题 / 类型 / 单位，保存为 columns_json",
+        "addColumn": "添加列",
+        "removeColumn": "删除该列",
+        "columnRow": "第 {{n}} 列",
+        "columnKey": "列 key",
+        "columnTitle": "列标题",
+        "columnType": "类型",
+        "columnUnit": "单位",
+        "source": "数据源",
+        "sourceHint": "选择 _source，决定取数表；可选 19 个内置源",
+        "columnsAvailable": "可用列：",
+        "columnsMore": "等 {{count}} 列",
+        "columnsError": "无法获取列名",
+        "mapping": "数据源",
+        "mappingHint": "选择 _source 决定取数表；可选 19 个内置源。",
+        "mappingPlaceholder": "{\"<列key>\": \"<数据来源标识>\"}",
+        "mappingTable": "字段映射",
+        "mappingTableHint": "左=模板列 key，右=该数据源的来源列名或通用标识（row_no）；可下拉选已登记列，也可手填。",
+        "mappingKey": "列 key",
+        "mappingValue": "来源列 / 标识",
+        "mappingAdd": "添加映射",
+        "mappingRemove": "删除该映射",
+        "mappingEmpty": "暂无映射；未映射的列按同名来源列回退取数（取不到则输出空串）。",
+        "mappingResidual": "另有 {{count}} 项非标量映射保留原样，仅可在下方 JSON 编辑。",
+        "mappingJson": "映射 JSON（高级）",
+        "mappingJsonHint": "与上方映射表双向同步；也可直接粘贴 JSON。",
+        "mappingJsonInvalid": "JSON 非法：映射表已暂停同步，请修正后再保存。"
+      },
+      "previewDialog": {
+        "title": "表样预览",
+        "period": "期间",
+        "periodPlaceholder": "YYYY-MM",
+        "query": "查询",
+        "matched": "匹配 {{count}} 行",
+        "emptyRows": "当前条件下暂无匹配数据"
+      },
+      "validation": {
+        "nameRequired": "表样名称不能为空",
+        "codeRequired": "表样编码不能为空",
+        "reportKindRequired": "适用报表类型不能为空",
+        "columnsRequired": "请至少填写一列",
+        "columnKeyRequired": "第 {{n}} 列缺少 key",
+        "mappingInvalid": "字段映射必须是合法 JSON 对象"
+      }
+    }
+  }
+}

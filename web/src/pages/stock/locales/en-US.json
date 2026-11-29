@@ -1,0 +1,73 @@
+{
+  "stock": {
+    "menu": "Inventory Ledger",
+    "description": "Manage inventory ledger",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add stock",
+      "edit": "Edit stock",
+      "export": "Export"
+    },
+    "field": {
+      "warehouse": "Warehouse",
+      "grainType": "Grain Type",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "batchNo": "Batch No.",
+      "inDate": "Inbound Date"
+    },
+    "validation": {
+      "warehouseRequired": "Warehouse is required"
+    },
+    "lifecycle": {
+      "action": "Storage lifecycle",
+      "title": "Storage card lifecycle",
+      "description": "Storage lifecycle and rotation advice for {{warehouse}}.",
+      "descriptionShort": "Storage lifecycle and rotation advice.",
+      "inDate": "Inbound date",
+      "asOf": "As of",
+      "storage": "Storage age",
+      "yearsValue": "{{years}} year(s) in storage",
+      "rotation": "Rotation status",
+      "overdue": "Overdue, rotation needed",
+      "normal": "Within storage life",
+      "noDate": "No inbound date set; storage age cannot be determined."
+    },
+    "loss": {
+      "action": "Loss/Surplus",
+      "title": "Storage loss & surplus calculation",
+      "description": "Calculate storage loss and surplus (reasonable / excess) per 296 Hao.",
+      "preview": "Preview",
+      "save": "Create record",
+      "positionCode": "Position code",
+      "bizDate": "Business date",
+      "reason": "Reason",
+      "isOil": "Edible vegetable oil (no water/impurity adjustment)",
+      "inQty": "Inbound qty (kg)",
+      "outQty": "Outbound qty (kg)",
+      "inMoisture": "Inbound moisture (%)",
+      "inImpurity": "Inbound impurity (%)",
+      "flatMoisture": "Flattened moisture (%)",
+      "flatImpurity": "Flattened impurity (%)",
+      "outMoisture": "Outbound moisture (%)",
+      "outImpurity": "Outbound impurity (%)",
+      "naturalLossRate": "Standard natural loss rate (%)",
+      "flatQty": "Flattened qty",
+      "storageLoss": "Storage loss",
+      "storageLossRate": "Loss rate (%)",
+      "reasonableLoss": "Reasonable loss",
+      "excessLoss": "Excess loss",
+      "storageSurplus": "Storage surplus",
+      "reasonableSurplus": "Reasonable surplus",
+      "excessSurplus": "Excess surplus",
+      "verdictLabel": "Verdict",
+      "recent": "Recent records",
+      "verdict": {
+        "loss": "Loss",
+        "surplus": "Surplus",
+        "balanced": "Balanced"
+      }
+    }
+  }
+}

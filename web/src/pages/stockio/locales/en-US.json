@@ -1,0 +1,45 @@
+{
+  "stockio": {
+    "menu": "Inbound/Outbound & Rotation",
+    "description": "Inbound / outbound / rotation / transfer documents: kind (in / out / rotate / transfer), variety, quantity, doc no, counterparty, planned & actual time, and status workflow",
+    "searchPlaceholder": "Search warehouse / variety / doc no / counterparty",
+    "empty": "No documents yet",
+    "action": {
+      "add": "Add document",
+      "edit": "Edit document",
+      "confirm": "Confirm",
+      "cancel": "Void"
+    },
+    "field": {
+      "warehouse": "Warehouse",
+      "variety": "Variety",
+      "kind": "Kind",
+      "qty": "Quantity",
+      "unit": "Unit",
+      "docNo": "Doc No",
+      "counterparty": "Counterparty",
+      "planAt": "Planned At",
+      "occurredAt": "Occurred At",
+      "status": "Status",
+      "operator": "Operator",
+      "remark": "Remark"
+    },
+    "kind": {
+      "in": "Inbound",
+      "out": "Outbound",
+      "rotate": "Rotation",
+      "transfer": "Transfer"
+    },
+    "status": {
+      "draft": "Draft",
+      "done": "Done",
+      "canceled": "Voided"
+    },
+    "confirmConfirm": "Confirm this document as completed?",
+    "confirmCancel": "Void this document? This cannot be undone.",
+    "validation": {
+      "warehouseRequired": "Warehouse is required",
+      "kindRequired": "Please select a kind"
+    }
+  }
+}

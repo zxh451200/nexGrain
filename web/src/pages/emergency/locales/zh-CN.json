@@ -1,0 +1,34 @@
+{
+  "emergency": {
+    "menu": "应急演练与培训",
+    "description": "应急演练与安全培训记录：类型、计划与实际时间、主持人、参加人数、地点与演练结果",
+    "searchPlaceholder": "搜索类型 / 标题 / 主持人 / 地点",
+    "empty": "暂无演练或培训记录",
+    "confirmComplete": "确认登记本次演练 / 培训的完成时间？",
+    "action": {
+      "add": "新增演练 / 培训",
+      "edit": "编辑演练 / 培训",
+      "export": "导出",
+      "complete": "完成登记"
+    },
+    "type": {
+      "drill": "应急演练",
+      "training": "安全培训"
+    },
+    "field": {
+      "type": "类型",
+      "title": "标题",
+      "planAt": "计划时间",
+      "actualAt": "完成时间",
+      "host": "主持人",
+      "participants": "参加人数",
+      "location": "地点",
+      "result": "结果",
+      "note": "备注"
+    },
+    "validation": {
+      "typeRequired": "类型不能为空",
+      "titleRequired": "标题不能为空"
+    }
+  }
+}

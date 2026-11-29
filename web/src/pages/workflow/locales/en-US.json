@@ -1,0 +1,147 @@
+{
+  "workflow": {
+    "menu": "Approval Center",
+    "description": "Grain depot operations approval: pending tasks, process definitions, documents",
+    "tab": {
+      "todo": "My To-do",
+      "done": "Handled",
+      "defs": "Definitions",
+      "docs": "Documents"
+    },
+    "searchTodo": "Search title / def key / business key",
+    "searchDone": "Search title / def key / business key",
+    "searchDef": "Search def key / name / status",
+    "searchDoc": "Search title / business type / submitter",
+    "statusFilter": "Result filter",
+    "empty": "No data yet",
+    "invoke": "Start approval",
+    "templateStart": "Start from template",
+    "detail": "Approval detail",
+    "inst": {
+      "status": {
+        "running": "Running",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "field": {
+        "title": "Title",
+        "defKey": "Definition key",
+        "bizType": "Business type",
+        "businessKey": "Business key",
+        "status": "Status",
+        "current": "Current node",
+        "done": "Completed nodes",
+        "vars": "Variables",
+        "votes": "Votes",
+        "history": "Timeline",
+        "submitter": "Initiator",
+        "updatedAt": "Updated at"
+      },
+      "action": {
+        "start": "Start",
+        "route": "Route",
+        "approve": "Approve",
+        "reject": "Reject",
+        "countersign": "Countersign",
+        "rollback": "Roll back",
+        "escalate": "Escalate"
+      },
+      "varsEmpty": "No process variables",
+      "votesEmpty": "No votes yet",
+      "historyEmpty": "No history yet",
+      "currentEmpty": "None",
+      "notRunning": "This instance has finished and can no longer be operated.",
+      "escalateUnavailable": "The current node has no escalation target configured.",
+      "approver": "Countersign approver (username)",
+      "toNode": "Roll back to node",
+      "comment": "Comment",
+      "commentPlaceholder": "Enter a comment (optional)",
+      "confirmAction": "Run \u201c{{action}}\u201d for this instance?"
+    },
+    "instStart": {
+      "title": "Start approval",
+      "def": "Definition",
+      "defPlaceholder": "Select a definition",
+      "instTitle": "Title",
+      "bizType": "Business type",
+      "businessKey": "Business key",
+      "vars": "Variables (JSON)",
+      "defRequired": "Please select a definition",
+      "titleRequired": "Title is required",
+      "varsInvalid": "Variables are not valid JSON"
+    },
+    "def": {
+      "add": "New process",
+      "edit": "Edit process",
+      "view": "View definition",
+      "key": "Definition key",
+      "name": "Process name",
+      "status": "Status",
+      "version": "Version",
+      "definition": "Definition (JSON)",
+      "validate": "Validate",
+      "validateOk": "Validation passed",
+      "validateFail": "Validation failed, check the errors",
+      "invalidJson": "Definition is not valid JSON",
+      "nodes": "Nodes",
+      "edges": "Flows",
+      "escalateTo": "Escalate to",
+      "deleteConfirm": "Delete this process definition? Started instances are unaffected.",
+      "statusMap": {
+        "draft": "Draft",
+        "published": "Published",
+        "disabled": "Disabled"
+      },
+      "kind": {
+        "start": "Start",
+        "approval": "Approval",
+        "exclusive": "Condition",
+        "end": "End"
+      },
+      "mode": {
+        "any": "Any",
+        "all": "All"
+      }
+    },
+    "template": {
+      "title": "Start from template",
+      "pick": "Template",
+      "pickPlaceholder": "Select a built-in template",
+      "createHint": "On first use the matching definition is created, then the instance starts.",
+      "instTitle": "Title",
+      "bizType": "Business type",
+      "businessKey": "Business key",
+      "vars": "Variables (JSON)",
+      "templateRequired": "Please select a template",
+      "titleRequired": "Title is required",
+      "varsInvalid": "Variables are not valid JSON",
+      "submit": "Create and start"
+    },
+    "doc": {
+      "add": "New document",
+      "edit": "Edit document",
+      "submit": "Submit",
+      "approve": "Approve",
+      "reject": "Reject",
+      "withdraw": "Withdraw",
+      "confirmAction": "Run \u201c{{action}}\u201d for this document?",
+      "field": {
+        "title": "Title",
+        "bizType": "Business type",
+        "status": "Status",
+        "submitter": "Submitter",
+        "updatedAt": "Updated at"
+      },
+      "statusMap": {
+        "draft": "Draft",
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      }
+    },
+    "validation": {
+      "titleRequired": "Title is required"
+    }
+  }
+}

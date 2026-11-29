@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<title>粮食信息分类与编码 储粮仓储业务统计分类与代码</title>
+    <meta name="keywords" content="粮食信息分类与编码 储粮仓储业务统计分类与代码" />
+    <meta name="description" content="行业标准《粮食信息分类与编码 储粮仓储业务统计分类与代码》由国家粮食局归口上报，主管部门为国家粮食局。
+
+主要起草单位
+
+
+郑州工程学院
+
+、国家粮油信息中心
+
+。
+
+
+主要起草人
+
+
+司林胜 
+
+、王录民等 
+
+。" />
+    <link rel="shortcut icon" href="https://static.doc88.com/resources/images/favicon.ico" />
+    <link rel="stylesheet" type="text/css" href="https://static.doc88.com/resources/Iconfont/iconfont.css">
+	<link rel="stylesheet" type="text/css"href="https://static.doc88.com/resources/css/reset.css">
+	<!-- <link rel="stylesheet" type="text/css"href="https://static.doc88.com/resources/css/search.css"> -->
+	<link rel="stylesheet" type="text/css"href="https://static.doc88.com/resources/css/standard/standard.css">
+
+	<!-- 页脚 以及登陆弹窗 -->
+	<link rel="stylesheet" type="text/css" href="https://static.doc88.com/assets/css/old-style-common.css" />
+	<link rel="stylesheet" type="text/css" href="https://static.doc88.com/assets/css/window.css" />
+	<script src="https://static.doc88.com/resources/js/jquery-1.9.1.js" type="text/javascript"></script>
+	<script language="JavaScript" type="text/javascript" src="https://static.doc88.com/assets/js/commonjs.js"></script>
+</head>
+<body>
+	
+
+	<div class="container">
+				<!-- 顶部导航 -->
+	    <div class="ds-header" style="background:#fafafa;">
+	        <div class="top-nav">
+	            <ul>
+	                <li class="current"><a href="/">道客巴巴</a></li>
+	                <li><a href="/list.html" target="_blank">文档分类</a></li>
+	                <li><a href="/b-list.html" target="_blank">热点文辑</a></li>
+	                <li><a href="/t-list.html" target="_blank">任务</a></li>
+	                <li><a href="/jigou.php" target="_blank">品牌合作</a></li>
+	                <li><a href="/app.php?act=standard_intro" target="_blank">APP下载</a></li>
+	            </ul>
+	        </div>
+	        <div class="user-home" id="loginBar">
+	        
+	        
+	        
+	                          <a class="add" href="javascript:DOC88Window.win({message:'/js/home/window.html?v=1.5&act=window_login&actMethod=search',height:270,width:600,title:'道客巴巴账号登录',iframe:true});">登录道客巴巴</a>
+                    
+
+<script language="javascript">
+function getLoginBar(barId)
+{
+	top.DOC88Window.close(); 
+	$.ajax({
+        url: '/member.php?act=search_user',
+        type: "get",
+        dataType: "html",
+        success: function(msg) {
+            $("#"+barId).html(msg);
+        }
+    });
+	
+}
+
+</script>
+
+
+	        </div>
+	    </div>
+
+	    <!-- 搜索 -->
+	    <div class="ds-search-content">
+	    	<div class="mainpart">
+	    		<div class="ds-search clearfix">
+	    			<form action="/standard.php?act=result_list" onsubmit="return search_submit();" id="searchForm">
+	    				<span class="ds-input">
+	    					<input type="text" id="keyword" value="" placeholder="请输入标准号或标准关键词" onfocus="this.placeholder=''" onblur="if(this.value=='')this.placeholder='请输入标准号或标准关键词';" name="keyword" autocomplete="off">
+	    				</span>
+	    				<span class="ds-btn">
+	    					<input type="submit" value="检索">
+	    				</span>
+	    				<a href="" class="ds-btn-advanced">高级检索</a>
+	    			</form>
+	    		</div>
+	    		<div class="ds-logo">
+	    			<img src="https://static.doc88.com/resources/images/standard/logo.png" alt="">
+	    		</div>
+	    	</div>
+	    </div>
+
+	    <!-- 导航 -->
+	    <div class="ds-nav-box">
+	    	<div class="mainpart">
+	    		<ul class="ds-nav">
+	    			<li ><a href="/std.html">首页</a></li>
+	    			<li class="active"><a href="/stdlist.html">标准分类</a></li>
+	    			<li ><a href="/stdlegal.html">标准公告</a></li>
+	    			<!-- <li ><a href="">标准计划</a></li> -->
+	    			<li ><a href="/stdinfo.html">标准资讯</a></li>
+	    		</ul>
+	    	</div>
+	    </div>
+	    
+	    <script>
+function getajaxdata(url,id){
+	var height = $("#"+id).height();
+	if(height<300){
+		height=300;
+	}
+
+	$("#"+id).html('<div class="ds-search-tips1" style="text-align:center;line-height:'+height+'px"><img src="https://static.doc88.com/resources/images/standard/loading.gif"></div>');
+	$.get(url,function(data){
+		$("#"+id).html(data);
+	})
+}
+function search_submit(){
+	keyword = document.getElementById("keyword").value;
+	// var regEx = /[\^\{\}\?\*\\]/g;
+	// keywordnew = keyword.replace(regEx, "");
+	// regEx = /[\[\]\(\)\/]/g;
+	// keywordnew = keywordnew.replace(regEx, " ");
+	// if(keyword != keywordnew){
+	// 	keyword = keywordnew;
+	// 	document.getElementById("keyword").value = keyword;
+	// }
+	if(keyword == ""){
+		document.getElementById("keyword").focus();
+		return false;
+	}
+	var searchForm = document.getElementById('searchForm');
+	window.location.href='/stdlist/'+encodeURIComponent(document.getElementById("keyword").value);
+	return false;
+}
+</script>
+
+<style type="text/css">
+	.mainpart{
+		width: 1200px;
+	}
+</style>
+	    <!-- 详情内容页 -->
+	    <div class="ds-detail-con">
+	    	<div class="mainpart">
+				
+	    		<div class="ds-dcon">	
+		    		<div class="ds-dmain">
+		    			<h3>粮食信息分类与编码 储粮仓储业务统计分类与代码 </h3>
+		    			<p class="p-brief"></p>
+		    			<div class="ds-dtags">
+		    				<span class="tag-standard">行业标准-LS 粮食</span>
+		    				<span class="tag-force">推荐性</span>
+		    				<span class="tag-inforce">现行</span>
+		    			</div>
+		    		</div>
+		    		<!-- <a href="" class="ds-upload">上传全文</a> -->
+		    		
+		    		<div class="ds-intro">
+		    		<p>行业标准《粮食信息分类与编码 储粮仓储业务统计分类与代码》由国家粮食局归口上报，主管部门为国家粮食局。</p>
+
+<p>主要起草单位
+
+
+<span DRAFT_UNIT="1">郑州工程学院</span>
+
+、<span DRAFT_UNIT="1">国家粮油信息中心</span>
+
+。</p>
+
+
+<p>主要起草人
+
+
+<span DRAFT_UNIT="1">司林胜</span> 
+
+、<span DRAFT_UNIT="1">王录民等</span> 
+
+。</p>
+		    		</div>
+	    		</div>
+				
+				<!-- 目录 -->
+	    		<div class="ds-dcon catalog">
+	    			<h3>目录</h3>
+	    			<ul class="catalog-ul">
+	    				
+	    			</ul>
+	    		</div>
+
+
+	    		<div class="ds-dcon ds-info">
+	    			<h3 id="standard-stateh" class="htitle"><span class="sp-num">1</span>标准状态</h3>
+	    			<ul class="ds-processing">
+	    				<li class="active">
+	    					<span class="ds-lines"></span> 
+	    					<span class="ds-radio"></span>
+	    					<span class="ds-process-tips top">
+	    						发布于2004-07-01	    						<em></em>
+	    					</span>
+	    				</li>
+	    				<li class="active">
+	    					<span class="ds-lines"></span> 
+	    					<span class="ds-radio"></span>
+	    					<span class="ds-process-tips bottom">
+	    						执行于2004-04-22	    						<em></em>
+	    					</span>
+	    				</li>
+	    				<li class="">
+	    					<span class="ds-lines"></span> 
+	    					<span class="ds-radio"></span>
+	    					<span class="ds-process-tips top">
+	    						废止于	    						<em></em>
+	    					</span>
+	    				</li>
+	    				<li><span class="ds-lines"></span></li>
+	    			</ul>
+	    			<h3 id="basic-infoh" class="htitle"><span class="sp-num">2</span>基础信息</h3>
+	    			<div class="ds-basic-info">
+	    				    			<dl>
+	    					<dt>标准号</dt>
+	    					<dd>LS/T 1710-2004</dd>
+	    				</dl>
+	    				    			<dl>
+	    					<dt>发布日期</dt>
+	    					<dd>2004-04-22</dd>
+	    				</dl>
+	    				    			<dl>
+	    					<dt>实施日期</dt>
+	    					<dd>2004-07-01</dd>
+	    				</dl>
+	    				    			<dl>
+	    					<dt>中国标准分类号</dt>
+	    					<dd>A24</dd>
+	    				</dl>
+	    				    			<dl>
+	    					<dt>归口单位</dt>
+	    					<dd>国家粮食局</dd>
+	    				</dl>
+	    				    			<dl>
+	    					<dt>主管部门</dt>
+	    					<dd>国家粮食局</dd>
+	    				</dl>
+	    				    			<dl>
+	    					<dt>行业分类</dt>
+	    					<dd>无</dd>
+	    				</dl>
+	    				    			</div>
+					<h3 id="markinfoh" class="htitle"><span class="sp-num">3</span>备案信息</h3>
+	    			<div class="ds-gather">
+		    		<p>备案号：13941-2004。</p>
+				 
+				<p>备案公告：
+				
+					
+					2004年第6号
+				
+				。</p>
+		    		
+		    		</div>
+	    			
+
+					<h3 id="create_orgh" class="htitle"><span class="sp-num">4</span>起草单位</h3>
+	    			<ul class="ds-drafting-unit">
+	    				    			<li>
+	    					<a href="/stdorglist/郑州工程学院"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">郑州工程学院</a>
+	    				</li>
+	    				    			<li>
+	    					<a href="/stdorglist/国家粮油信息中心"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">国家粮油信息中心</a>
+	    				</li>
+	    				    				
+	    			</ul>
+	    			
+<h3 id="draftsmanh" class="htitle"><span class="sp-num">5</span>起草人</h3>
+	    			<div class="ds-draftsman">
+	    				    			<span><a href="/stdexplist/司林胜">司林胜</a></span>
+	    				    			<span><a href="/stdexplist/王录民">王录民</a></span>
+	    				    				
+	    			</div>
+	    			
+	
+	    			
+	    			<h3  id="similarlisth" class="htitle"><span class="sp-num">6</span>相近标准（计划）</h3>
+	    			<ul class="ds-near-standard">
+	    			
+	    			<li><a href="/std/5DDA8BA332A118DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1712-2004 &nbsp;粮食信息分类与编码 粮食贸易业务统计分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA3257B18DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1707.1-2017 &nbsp;粮食信息分类与编码 粮食仓储 第1部分: 仓储作业分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA353DC18DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1707.2-2017 &nbsp;粮食信息分类与编码 粮食仓储第2部分: 粮情检测分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA3295718DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1707.3-2017 &nbsp;粮食信息分类与编码 粮食仓储第3部分: 器材分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA2A4A918DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1701-2004 &nbsp;粮食信息分类与编码 粮食企业分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA3522818DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1705-2017 &nbsp;粮食信息分类与编码 粮食设施分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA34E9B18DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1702-2017 &nbsp;粮食信息分类与编码 粮食属性分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA34D1018DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1703-2017 &nbsp;粮食信息分类与编码 粮食及加工产品分类与代码</a></li>
+
+	<li><a href="/std/5DDA8BA333FC18DEE05397BE0A0A95A7.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1706-2017 &nbsp;粮食信息分类与编码 粮食设备分类与代码</a></li>
+
+	<li><a href="/std/66A17FF8BA1F53BFE05397BE0A0AB67B.html"><img src="https://static.doc88.com/resources/images/standard/link.png" alt="">LS/T 1709-2018 &nbsp;粮食信息分类与编码 储粮病虫害分类与代码</a></li>
+
+		    			</ul>
+	    			
+	    		</div>
+
+
+	    	</div>
+	    </div>
+		
+	</div>
+
+	<div class="activelist">
+	<div class="mainpart">
+		<div class="columns">
+			<h3><a href="/help/about.html" target="_blank">关于我们</a></h3>
+			<ul>
+				<li><a href="/help/about.html" target="_blank">关于道客巴巴</a></li>
+				<li><a href="/help/join_wysjs.html" target="_blank">人才招聘</a></li>
+				<li><a href="/help/contact.html" target="_blank">联系我们</a></li>
+			</ul>
+			<ul>
+				<li><a href="/help/copyright_bqsm.html" target="_blank">网站声明</a></li>
+				<li><a href="/help/websitemap.html" target="_blank">网站地图</a></li>
+				<li><a href="/app.html" target="_blank">APP下载</a></li>
+			</ul>
+		</div>
+		<div class="columns">
+			<h3><a href="/help/help_list.html" target="_blank">帮助中心</a></h3>
+			<ul>
+				<li><a href="/help/help_info_1_1.html" target="_blank">会员注册</a></li>
+				<li><a href="/help/help_info_4_18.html" target="_blank">文档下载</a></li>
+				<li><a href="/help/help_info_4_19.html" target="_blank">如何获取积分</a></li>
+			</ul>
+		</div>
+		<div class="columns">
+			<h3>关注我们</h3>
+			<ul>
+				<li><a href="http://weibo.com/doc88" target="_blank" class="weibo">新浪微博</a>
+
+					<!-- 
+				<iframe width="63" scrolling="no" height="24" frameborder="0" marginheight="0" marginwidth="0" border="0" allowtransparency="true" src="http://widget.weibo.com/relationship/followbutton.php?language=zh_cn&width=63&height=24&uid=1747483471&style=1&btn=red&dpc=1"></iframe>
+				 -->
+				</li>
+			</ul>
+		</div>
+		<div class="columns-ad">
+			<div class="qrcode">
+				<img src="https://static.doc88.com/assets/images/weixin.jpg?v=1" />
+				<p>关注微信公众号</p>
+			</div>
+		</div>
+	</div>
+	<div class="clearfix"></div>
+</div>
+<!--end activelist-->
+
+<div class="footer" id="footer">
+	<div class="mainpart" style="min-width:950px;">
+		<div class="copyrught">
+			<p>道客巴巴网站 版权所有&nbsp;&nbsp;|&nbsp;©2008-2026&nbsp;&nbsp;|&nbsp;&nbsp;网站备案：<a
+					href="https://beian.miit.gov.cn/"
+					target="_blank">京ICP备18056798号-1</a>&nbsp;&nbsp;京公网安备11010802036365号
+
+							</p>
+		</div>
+		<div class="tel">
+			<a href="/help/contact.html" target="_blank" class="service-qq" title="在线客服"></a>
+		</div>
+		<div class="clearfix"></div>
+	</div>
+</div>
+<!--end footer-->
+<div class="toplayer-shop">
+			<div class="gotop" id="gotop">
+		<a			href="javascript:void(0)" title="返回顶部" class="imglogo"><i class="iconfont">&#xe61b;</i></a>
+			<a				href="javascript:void(0)" title="返回顶部" class="txtlogo">返回<br />顶部</a>
+	</div>
+		<!--div class="gotop" id="gotop"></div-->
+</div>
+<script language="JavaScript" type="text/javascript" src="https://static.doc88.com/assets/js/searchsug.js"></script>
+<script language="JavaScript" type="text/javascript" src="https://static.doc88.com/assets/js/window.js"></script>
+<script language="javascript" type="text/javascript"
+	src="https://static.doc88.com/assets/js/count.js?m=&vm=&c="></script>
+    
+</body>
+<script language="JavaScript" type="text/javascript" src="https://static.doc88.com/assets/js/window.js" ></script>
+
+<script>
+var menustr='';
+$(".htitle").each( function( index, val ) {
+	var str = $(this).html();
+	str = str.replace('<span class="sp-num">','<li><span class="num">');
+	str = str.replace('</span>','</span><a href="#'+$(this).attr('id')+'">'); 
+	menustr+=str+'</a></li>';
+	});
+$(".catalog-ul").html(menustr);
+</script>
+</html>

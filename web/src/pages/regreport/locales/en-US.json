@@ -1,0 +1,75 @@
+{
+  "regreport": {
+    "menu": "Regulatory Report",
+    "description": "Manage regulatory reports",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "uploaders": {
+      "title": "Upload channel",
+      "signers": "Token signer (access_token)",
+      "hint": "P0 uses a mock uploader: it only builds the message and keeps an audit trail, without touching a real provincial/national platform. Failed reports are retried automatically on an interval (default every 10 minutes); the Retry action here is a manual re-run. In the default non-strict mode a failed upload still returns a success response but is marked Failed and queued for retry (checkpoint resume)."
+    },
+    "action": {
+      "add": "Add report",
+      "edit": "Edit report",
+      "send": "Submit",
+      "retry": "Retry",
+      "sendOk": "Report submitted",
+      "retryOk": "Retry succeeded",
+      "queuedRetry": "Accepted; a failed submission will be retried automatically (checkpoint resume)"
+    },
+    "field": {
+      "reportType": "Report Type",
+      "period": "Reporting Period",
+      "status": "Status",
+      "sentAt": "Reported At",
+      "attempts": "Attempts",
+      "lastFeedback": "Last feedback",
+      "lastCode": "Error code",
+      "lastMessage": "Error message",
+      "nextRetryAt": "Next retry"
+    },
+    "validation": {
+      "reportTypeRequired": "Report type is required"
+    },
+    "interfaces": {
+      "open": "Upload interfaces",
+      "title": "Upload interfaces",
+      "hint": "Built-in read-only catalog of official upload interfaces (25 in the 2020 spec, 41 in the 2022 spec). Numbers and names follow the official source; unavailable items are marked \"pending\". \"Source\" is our local mapping (not an official field).",
+      "colNumber": "No.",
+      "colName": "Name",
+      "colCategory": "Category",
+      "colVersion": "Spec version",
+      "colSource": "Source module",
+      "version": "Spec version",
+      "versionAll": "All versions",
+      "category": "Category",
+      "categoryAll": "All categories",
+      "empty": "No interfaces to display",
+      "templateTitle": "Message template (data fields)",
+      "templateHint": "Select an interface above to view its message data fields",
+      "templateLoading": "Loading…",
+      "templateMissing": "The archived source does not include a field table for this interface",
+      "fieldKey": "Field key",
+      "fieldTitle": "Chinese name",
+      "fieldRequired": "Required",
+      "fieldRule": "Note",
+      "validateSection": "Precheck",
+      "validateHint": "Paste the data records (a JSON array) to precheck against this interface's 2020 official field table. Validation stays in this dialog: nothing is stored and no audit is written.",
+      "validatePlaceholder": "[\n  { \"hwdm\": \"HW001\", \"lspzdm\": \"1310101\", \"lsxzdm\": \"1\", \"shnd\": \"2025\", \"gb\": \"156\", \"cd\": \"110000\", \"lqgsdwdm\": \"91310000MA1FL00000\", \"glfs\": \"01\", \"scdd\": \"1\", \"clfs\": \"1\", \"hwzt\": \"1\", \"rcsj\": \"2025-10-01 08:00:00\", \"czbz\": \"i\", \"zhgxsj\": \"2025-10-01 08:00:00\" }\n]",
+      "validateRun": "Validate",
+      "validateClear": "Clear",
+      "validateInvalidJson": "Invalid JSON: paste a valid JSON array.",
+      "validateValid": "All valid",
+      "validateResult": "Precheck result",
+      "validateRecords": "Records {{n}}",
+      "validateInvalidRecords": "Invalid records {{n}}",
+      "validateIssueIndex": "Index",
+      "validateIssueField": "Field",
+      "validateIssueCode": "Code",
+      "validateIssueMessage": "Message",
+      "validateEmpty": "No issues found",
+      "validateRules": "Issue codes"
+    }
+  }
+}

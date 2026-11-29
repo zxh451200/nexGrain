@@ -1,0 +1,4 @@
+device_code,zone,warehouse,point_type,unit,protocol,address,range,interval,alarm_high
+TC-01-A-01,青岛库区,1号仓,temperature,℃,RS485,slave=1;cable=A;layer=1;row=1;col=1,-40~125,5m,25
+TC-01-A-02,青岛库区,1号仓,temperature,℃,RS485,slave=1;cable=A;layer=1;row=1;col=2,-40~125,5m,25
+GS-01-CO2,青岛库区,1号仓,co2,ppm,ModbusTCP,ip=192.168.1.11;reg=0x0002,0~5000,1m,1500

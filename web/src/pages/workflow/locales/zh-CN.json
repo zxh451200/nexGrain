@@ -1,0 +1,147 @@
+{
+  "workflow": {
+    "menu": "审批中心",
+    "description": "粮库作业审批：待办处理、流程定义、单据流转",
+    "tab": {
+      "todo": "我的待办",
+      "done": "我已办",
+      "defs": "流程定义",
+      "docs": "单据"
+    },
+    "searchTodo": "搜索标题 / 流程标识 / 业务键",
+    "searchDone": "搜索标题 / 流程标识 / 业务键",
+    "searchDef": "搜索流程标识 / 名称 / 状态",
+    "searchDoc": "搜索单据标题 / 业务类型 / 提交人",
+    "statusFilter": "结果筛选",
+    "empty": "暂无数据",
+    "invoke": "发起审批",
+    "templateStart": "用模板发起",
+    "detail": "审批详情",
+    "inst": {
+      "status": {
+        "running": "进行中",
+        "approved": "已通过",
+        "rejected": "已驳回",
+        "cancelled": "已取消"
+      },
+      "field": {
+        "title": "标题",
+        "defKey": "流程标识",
+        "bizType": "业务类型",
+        "businessKey": "业务键",
+        "status": "状态",
+        "current": "当前节点",
+        "done": "已完成节点",
+        "vars": "流程变量",
+        "votes": "表决记录",
+        "history": "审批轨迹",
+        "submitter": "发起人",
+        "updatedAt": "更新时间"
+      },
+      "action": {
+        "start": "发起",
+        "route": "分支",
+        "approve": "同意",
+        "reject": "驳回",
+        "countersign": "加签",
+        "rollback": "回退",
+        "escalate": "超时升级"
+      },
+      "varsEmpty": "暂无流程变量",
+      "votesEmpty": "暂无表决记录",
+      "historyEmpty": "暂无流转记录",
+      "currentEmpty": "无",
+      "notRunning": "该实例已结束，无法继续操作。",
+      "escalateUnavailable": "当前节点未配置升级目标，无法升级。",
+      "approver": "加签人（用户名）",
+      "toNode": "回退到节点",
+      "comment": "审批意见",
+      "commentPlaceholder": "请输入审批意见（选填）",
+      "confirmAction": "确定要执行「{{action}}」吗？"
+    },
+    "instStart": {
+      "title": "发起审批",
+      "def": "流程定义",
+      "defPlaceholder": "请选择流程定义",
+      "instTitle": "标题",
+      "bizType": "业务类型",
+      "businessKey": "业务键",
+      "vars": "流程变量（JSON）",
+      "defRequired": "请选择流程定义",
+      "titleRequired": "标题不能为空",
+      "varsInvalid": "流程变量不是合法的 JSON"
+    },
+    "def": {
+      "add": "新建流程",
+      "edit": "编辑流程",
+      "view": "查看定义",
+      "key": "流程标识",
+      "name": "流程名称",
+      "status": "状态",
+      "version": "版本",
+      "definition": "流程定义（JSON）",
+      "validate": "校验",
+      "validateOk": "校验通过",
+      "validateFail": "校验未通过，请检查错误",
+      "invalidJson": "流程定义不是合法的 JSON",
+      "nodes": "节点",
+      "edges": "连线",
+      "escalateTo": "升级到",
+      "deleteConfirm": "确定删除该流程定义？已发起的实例不受影响。",
+      "statusMap": {
+        "draft": "草稿",
+        "published": "已发布",
+        "disabled": "已停用"
+      },
+      "kind": {
+        "start": "开始",
+        "approval": "审批",
+        "exclusive": "条件",
+        "end": "结束"
+      },
+      "mode": {
+        "any": "或签",
+        "all": "会签"
+      }
+    },
+    "template": {
+      "title": "用模板发起审批",
+      "pick": "选择模板",
+      "pickPlaceholder": "请选择内置流程模板",
+      "createHint": "首次使用该模板时会自动创建对应流程定义，然后发起实例。",
+      "instTitle": "标题",
+      "bizType": "业务类型",
+      "businessKey": "业务键",
+      "vars": "流程变量（JSON）",
+      "templateRequired": "请选择模板",
+      "titleRequired": "标题不能为空",
+      "varsInvalid": "流程变量不是合法的 JSON",
+      "submit": "创建并发起"
+    },
+    "doc": {
+      "add": "新建单据",
+      "edit": "编辑单据",
+      "submit": "提交",
+      "approve": "同意",
+      "reject": "驳回",
+      "withdraw": "撤回",
+      "confirmAction": "确定要执行「{{action}}」吗？",
+      "field": {
+        "title": "单据标题",
+        "bizType": "业务类型",
+        "status": "状态",
+        "submitter": "提交人",
+        "updatedAt": "更新时间"
+      },
+      "statusMap": {
+        "draft": "草稿",
+        "pending": "待审批",
+        "approved": "已通过",
+        "rejected": "已驳回"
+      }
+    },
+    "validation": {
+      "titleRequired": "标题不能为空"
+    }
+  }
+}

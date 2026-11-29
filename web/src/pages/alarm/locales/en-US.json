@@ -1,0 +1,123 @@
+{
+  "alarm": {
+    "menu": "Alarms",
+    "description": "Alarm rules and thresholds, with AI risk evaluation, health scoring, and rule dry-run",
+    "searchPlaceholder": "Search by rule, metric, or status",
+    "empty": "No alarm rules",
+    "action": {
+      "add": "Add alarm rule",
+      "edit": "Edit alarm rule",
+      "ack": "Acknowledge",
+      "resolve": "Mark resolved",
+      "dispose": "Handle"
+    },
+    "confirm": {
+      "resolve": "Confirm that \"{{name}}\" has been handled and is ready to archive? Archived alarms can no longer change their handling status."
+    },
+    "status": {
+      "open": "Open",
+      "acked": "Acknowledged",
+      "resolved": "Resolved",
+      "hint": "Handling status advances step by step via Acknowledge then Mark resolved (open -> acked -> resolved); it is not edited in the form."
+    },
+    "metric": {
+      "temperature": "Grain temperature",
+      "moisture": "Moisture",
+      "co2": "CO2 level",
+      "ph3": "Phosphine (PH3) level",
+      "deviation": "Stock quantity deviation",
+      "door_event": "Door event",
+      "online_rate": "Device online rate",
+      "pest_count": "Pest count",
+      "humidity": "Relative humidity"
+    },
+    "field": {
+      "ruleName": "Rule name",
+      "level": "Alert level",
+      "metric": "Metric",
+      "threshold": "Threshold",
+      "status": "Handling status"
+    },
+    "validation": {
+      "ruleNameRequired": "Rule name is required"
+    },
+    "level": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "ai": {
+      "button": "AI risk evaluation",
+      "title": "AI risk evaluation",
+      "description": "Enter storage readings to dry-run a mold/pest risk assessment (read-only, nothing is saved).",
+      "submit": "Evaluate",
+      "overall": "Overall level",
+      "mold": "Mold risk",
+      "pest": "Pest risk",
+      "noFactors": "No risk factors",
+      "field": {
+        "temp": "Grain temp (C)",
+        "moisture": "Moisture (% wet basis)",
+        "co2": "CO2 (ppm)",
+        "days": "Storage days",
+        "pestCount": "Pest count",
+        "humidity": "Relative humidity (%)"
+      },
+      "validation": {
+        "tempRequired": "Enter grain temperature",
+        "moistureRequired": "Enter moisture",
+        "co2Required": "Enter CO2 level",
+        "daysRequired": "Enter storage days",
+        "pestCountRequired": "Enter pest count",
+        "humidityInvalid": "Enter a number"
+      }
+    },
+    "health": {
+      "button": "Grain health score",
+      "title": "Grain health score",
+      "description": "Enter storage readings to get a 0-100 health score with per-dimension detail and handling advice (read-only, nothing is saved).",
+      "submit": "Score",
+      "empty": "Enter readings, then click Score to see the result.",
+      "score": "Overall health score",
+      "dimension": "Dimension detail",
+      "advice": "Handling advice",
+      "dim": {
+        "temp": "Grain temp",
+        "moisture": "Moisture",
+        "co2": "CO2",
+        "pest": "Pests",
+        "humidity": "Humidity",
+        "age": "Age (storage days)"
+      },
+      "grade": {
+        "excellent": "Excellent",
+        "good": "Good",
+        "fair": "Fair",
+        "poor": "Poor"
+      }
+    },
+    "dryRun": {
+      "button": "Rule dry-run",
+      "title": "Rule dry-run",
+      "description": "Evaluate a rule against readings to check whether it matches (read-only, nothing is saved).",
+      "submit": "Run",
+      "field": {
+        "rule": "Rule JSON",
+        "readings": "Readings JSON"
+      },
+      "result": {
+        "matched": "Result",
+        "hit": "Matched",
+        "miss": "Not matched",
+        "level": "Level"
+      },
+      "validation": {
+        "ruleRequired": "Enter rule JSON",
+        "readingsRequired": "Enter readings JSON",
+        "ruleInvalid": "Rule is not valid JSON, or is missing the conditions array",
+        "readingsInvalid": "Readings is not a valid JSON object"
+      }
+    }
+  }
+}

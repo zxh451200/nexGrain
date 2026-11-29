@@ -1,0 +1,31 @@
+{
+  "door": {
+    "menu": "Door Events",
+    "description": "Door opening/closing events with status tracking",
+    "searchPlaceholder": "Search by warehouse, door no., or event type",
+    "empty": "No door events",
+    "action": {
+      "add": "Add door event",
+      "edit": "Edit door event",
+      "ack": "Acknowledge",
+      "close": "Close"
+    },
+    "status": {
+      "open": "Pending",
+      "acked": "Acknowledged",
+      "closed": "Closed"
+    },
+    "confirmAck": "Acknowledge this door event?",
+    "confirmClose": "Close this door event?",
+    "field": {
+      "warehouse": "Warehouse",
+      "doorNo": "Door No.",
+      "eventType": "Event type",
+      "occurredAt": "Occurred at",
+      "status": "Status"
+    },
+    "validation": {
+      "warehouseRequired": "Warehouse is required"
+    }
+  }
+}

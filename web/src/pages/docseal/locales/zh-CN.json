@@ -1,0 +1,38 @@
+{
+  "docseal": {
+    "menu": "电子单证存证",
+    "description": "电子单证防篡改留痕台账：按（业务模块 / 单证）展示哈希链版本与自洽校验结果。只读。",
+    "searchPlaceholder": "搜索业务模块 / 单证",
+    "empty": "暂无留痕单证",
+    "chainOk": "链自洽",
+    "chainBroken": "断链",
+    "chainVerified": "校验通过",
+    "viewChain": "查看留痕链",
+    "loading": "加载中",
+    "field": {
+      "module": "业务模块",
+      "docKey": "单证标识",
+      "versions": "版本数",
+      "headHash": "链头摘要",
+      "algorithm": "摘要算法",
+      "chainOk": "完整性",
+      "updatedAt": "最后留痕",
+      "signature": "签名"
+    },
+    "chain": {
+      "title": "留痕链",
+      "empty": "未找到该单证的留痕"
+    },
+    "spec": {
+      "title": "留痕口径"
+    },
+    "sig": {
+      "none": "未签名",
+      "valid": "{{alg}} 有效",
+      "invalid": "签名无效",
+      "unverified": "{{alg}} 未校验",
+      "partial": "部分签名",
+      "count": "已签名 {{signed}}/{{total}}"
+    }
+  }
+}

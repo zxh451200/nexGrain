@@ -1,0 +1,41 @@
+{
+  "calib": {
+    "menu": "计量标定与防雷检测",
+    "description": "仪表标定/计量溯源与防雷接地检测台账",
+    "searchPlaceholder": "搜索名称、类型、设备编号",
+    "empty": "暂无数据",
+    "action": { "add": "新增检测", "edit": "编辑检测", "export": "导出" },
+    "field": {
+      "name": "检测名称",
+      "kind": "检测类型",
+      "deviceCode": "设备编号",
+      "checkDate": "检测日期",
+      "nextDue": "下次到期",
+      "result": "结论",
+      "remark": "备注"
+    },
+    "validation": { "nameRequired": "检测名称不能为空" },
+    "due": {
+      "action": "到期判断",
+      "title": "到期 / 超期判断",
+      "description": "{{name}} 的标定有效期与逾期情况。",
+      "descriptionShort": "标定有效期与逾期情况。",
+      "daysLeft": "剩余 {{days}} 天",
+      "overdueDays": "已逾期 {{days}} 天",
+      "dueToday": "今日到期",
+      "normal": "有效期内",
+      "overdue": "已逾期",
+      "noDue": "未设置下次到期日期，无法判断到期情况。"
+    },
+    "templates": {
+      "action": "参考项目与周期",
+      "title": "计量标定 / 防雷 参考项目与周期",
+      "description": "内置参考项目、周期与依据（待属地主管部门确认）",
+      "cycleMonths": "{{months}} 个月",
+      "field": { "kind": "类型", "item": "参考项目", "cycle": "参考周期", "basis": "参考依据", "confirmed": "属地确认" },
+      "confirmed": "已确认",
+      "unconfirmed": "待确认",
+      "empty": "暂无参考模板"
+    }
+  }
+}

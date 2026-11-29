@@ -1,0 +1,31 @@
+{
+  "videoai": {
+    "menu": "视频智能分析",
+    "description": "视频智能分析管理",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增分析记录",
+      "edit": "编辑分析记录",
+      "accept": "确认为真实事件",
+      "ignore": "忽略"
+    },
+    "status": {
+      "pending": "待处置",
+      "confirmed": "已确认",
+      "ignored": "已忽略"
+    },
+    "confirmAccept": "确认该视频AI事件为真实告警？",
+    "confirmIgnore": "忽略该视频AI事件？",
+    "field": {
+      "channel": "视频通道",
+      "behavior": "识别行为",
+      "level": "告警级别",
+      "occurredAt": "发生时间",
+      "status": "状态"
+    },
+    "validation": {
+      "channelRequired": "视频通道不能为空"
+    }
+  }
+}

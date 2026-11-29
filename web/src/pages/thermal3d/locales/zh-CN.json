@@ -1,0 +1,90 @@
+{
+  "thermal3d": {
+    "menu": "三维温度场",
+    "description": "粮堆三维温度场可视化，按温度着色定位发热点",
+    "empty": "暂无温度场数据",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "tab": {
+      "field": "三维温度场",
+      "airflow": "通风气流仿真"
+    },
+    "kpi": {
+      "max": "最高温度",
+      "maxHint": "全场峰值",
+      "min": "最低温度",
+      "minHint": "全场低值",
+      "avg": "平均温度",
+      "avgHint": "全部采样点",
+      "hot": "高温点",
+      "hotHint": "达到过热阈值"
+    },
+    "legend": {
+      "title": "温度分布",
+      "low": "低温",
+      "high": "高温",
+      "hot": "过热"
+    },
+    "airflow": {
+      "form": {
+        "title": "通风参数",
+        "description": "输入粮堆尺寸、风道形式与风机参数，只读估算气流分布与降温进程",
+        "submit": "开始仿真",
+        "running": "仿真中…",
+        "reset": "重置"
+      },
+      "field": {
+        "lengthM": "粮堆长度（m）",
+        "widthM": "粮堆宽度（m）",
+        "heightM": "粮堆高度（m）",
+        "ductCount": "风道数量",
+        "fanFlowM3H": "风机风量（m³/h）",
+        "fanPressurePa": "风机全压（Pa）",
+        "airTempC": "进风温度（℃）",
+        "grainTempC": "粮温（℃）",
+        "targetTempC": "目标温度（℃）",
+        "moisturePct": "水分（%）",
+        "durationH": "通风时长（h）",
+        "grain": "粮种",
+        "duct": "风道形式"
+      },
+      "grain": {
+        "paddy": "稻谷",
+        "wheat": "小麦",
+        "corn": "玉米"
+      },
+      "duct": {
+        "floor": "地槽",
+        "surface": "表面",
+        "vertical": "垂直管"
+      },
+      "result": {
+        "title": "仿真结果",
+        "avgSpeed": "平均风速",
+        "maxSpeed": "最大风速",
+        "airflow": "可达风量",
+        "pressureDrop": "床层阻力",
+        "flowRatio": "可达风量比",
+        "efficiency": "气流效率",
+        "coolingHours": "预计冷却时长",
+        "predictedTemp": "预测粮温",
+        "frontHeight": "冷却前沿高度",
+        "deadZones": "死角单元",
+        "grid": "网格",
+        "warnings": "提示"
+      },
+      "unit": {
+        "mps": "m/s",
+        "pa": "Pa",
+        "m3h": "m³/h",
+        "h": "h",
+        "c": "℃",
+        "m": "m",
+        "percent": "%",
+        "cells": "个"
+      },
+      "empty": "填写参数后点击「开始仿真」查看结果",
+      "hint": "工程简化模型，供培训与趋势研判，非 CFD 替代，不作为安全依据。"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "videolink": {
+    "menu": "视频联网对接",
+    "description": "视频联网对接管理",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增对接平台",
+      "edit": "编辑对接平台",
+      "check": "在线率巡检",
+      "probe": "信令探测"
+    },
+    "probe": {
+      "success": "探测成功：通道 {{total}} 路 / 在线 {{online}} 路",
+      "failed": "信令探测失败"
+    },
+    "recordInfo": {
+      "action": "历史回放",
+      "title": "历史回放记录",
+      "hint": "查询时间窗：最近 24 小时（GB/T 28181 RecordInfo 信令；不落库、不涉媒体流）",
+      "empty": "无回放记录",
+      "sumNum": "共 {{count}} 条",
+      "failHint": "信令查询未成功",
+      "col": {
+        "name": "名称",
+        "deviceId": "通道编码",
+        "startTime": "开始时间",
+        "endTime": "结束时间",
+        "type": "类型",
+        "fileSize": "文件大小"
+      }
+    },
+    "field": {
+      "platform": "对接平台",
+      "channelNo": "通道号",
+      "onlineRate": "在线率",
+      "status": "状态",
+      "platformIp": "平台 IP",
+      "platformPort": "平台端口",
+      "platformId": "平台编码",
+      "deviceId": "设备编码",
+      "deviceUser": "设备账号",
+      "devicePassword": "设备密码",
+      "devicePasswordHint": "服务端加密存储（密文落库，不回传）；留空表示不修改已有密码。"
+    },
+    "validation": {
+      "platformRequired": "对接平台不能为空"
+    },
+    "status": {
+      "normal": "正常",
+      "abnormal": "异常",
+      "failed": "探测失败",
+      "hint": "在线率 < 95% 判为异常，由「在线率巡检」或「信令探测」回写。"
+    }
+  }
+}

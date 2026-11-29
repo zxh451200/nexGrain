@@ -1,0 +1,990 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+
+
+
+
+
+
+
+<script src="mobile/js/zepto.min.js"></script>
+<script src="mobile/js/pagination.js"></script>
+<script type="text/javascript">
+//替换str中HTML标签
+function disableHtmlStr(str){
+	str = str.replace(/</g, "&lt;");
+	str = str.replace(/>/g, "&gt;");
+	str = str.replace(/\"/g, "&quot;");
+
+	str = str.replace(/&lt;font color=red&gt;/g, "<font color=red>");
+	str = str.replace(/&lt;\/font&gt;/g, "</font>");
+
+	return str;
+}
+//截取指定长度字符串
+function passerHtmlStr(str,len){
+	if(str==null||str=="")
+		return "";
+	var strTmp=str;
+	if (str.indexOf("<font color=red>") != -1 && str.indexOf("</font>") != -1) {
+		str=str.replace(/<font color=red>/g,"");
+		str=str.replace(/<\/font>/g,"");
+		str=str.replace(/<br>/g,"");
+		str=str.replace(/<BR>/g,"");
+		str=str.replace(/<br \/>/g,"");
+		str=str.replace(/<BR \/>/g,"");
+		if(len < str.length){
+			str=str.substr(0,len);
+			var redWords=redStrList(strTmp);
+			for(var i=0;i<redWords.length;i++){
+				var tmpWord=redWords[i];
+				tmpWord=removeRedStr(tmpWord);
+				var regExp=new RegExp(tmpWord,'g');
+				str=str.replace(regExp,redWords[i]);
+			}
+			return str+"..";
+		}else{
+			var redWords=redStrList(strTmp);
+			var hasReplaces=new Array();
+			for(var i=0;i<redWords.length;i++){
+				var tmpWord=redWords[i];
+				if(hasReplaces.indexOf(tmpWord)>=0)
+				{
+					continue;
+				}else{
+					hasReplaces[hasReplaces.length]=tmpWord;
+				}
+				tmpWord=removeRedStr(tmpWord);
+				var regExp=new RegExp(tmpWord,'g');
+				str=str.replace(regExp,redWords[i]);
+			}
+			return str;
+		}		
+	}else{
+		if(str.length>len){
+			return str.substr(0,len)+"..";
+		}else{
+			return str;
+		}
+	}
+	
+}
+function redStrList(str){
+	var reg=/<font color=red>([\s\S]*?)<\/font>/gi;
+	return str.match(reg);
+}
+function removeRedStr(str){
+	if(str==null||str=="")
+		return "";
+	str=str.replace(/<font color=red>/,"");
+	str=str.replace(/<\/font>/,"");
+	return str;
+}
+
+
+$(function(){
+	//分页调用
+	$('#page2').show().pagination({
+	    total: 5,
+	    current_page: 1 - 1,
+	    callback:function(pageNumber){
+	    	var url = "mobile?q=1&qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&pageSize=10&database=zcfb&siteCode=bm61000001";
+			url += "&page="+(pageNumber+1);
+			window.open(url,"_self");
+	    }
+	});
+});
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+		
+		
+		
+		
+		
+			
+			
+				
+				
+					
+				
+				
+					
+					
+					
+					
+					
+					
+					
+						
+						
+		    			
+			            
+			            
+			            
+			            
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            	
+			            
+		                	
+		                	
+		                	
+		                	
+		                	
+		                	
+		                	
+			            
+
+					
+					
+
+				
+				
+			
+				
+			
+		
+	
+
+
+$(function(){
+	var siteCode = "bm61000001";
+	var qt = "监管信息化";
+	var database = "zcfb";
+	$.ajax({  
+	     type : "post",  
+	     async:true,  
+	     url : "assist",
+	     data:{qt: qt, method:"json",siteCode: siteCode, database: database, num:9},
+	     dataType : "json",  
+	     success : function(data){
+	    	 if(data.status){
+	    		
+				if(data.relate.relatedWords != ""){
+					var relatedHtml = "<div class=\"title txt_color\">相关搜索</div>";
+	    			 	relatedHtml+= "<div class=\"rs_ul clearfix\">";
+	    			 	for(var i=0; i<data.relate.relatedWords.length; i++){
+	    			 		var title = data.relate.relatedWords[i];
+	    			 		relatedHtml+= "<a target='_self' href=\"mobile?siteCode="+siteCode+"&qt="+encodeURIComponent(data.relate.relatedWords[i])+"\">"+title+"</a>";
+	    			 	}
+						relatedHtml+= "</div>";
+		    		 
+					$("#relatedWords").show();
+					$("#relatedWords").html(relatedHtml);
+	    		 }
+				
+	    		//置顶框计算只在第一页展示
+				if(1 == 1){
+					//置顶信息
+					if(data.topInfo != ""){
+                        $(".no_result").hide();
+						var topHtml = "";
+						for(var j=0; j<data.topInfo.length; j++){
+							topHtml = data.topInfo[j];
+							// 兼容手机版处理
+							topHtml = topMobileCssParse(topHtml);
+							$("#topwords").before("<div class=\"c-container topwords\">"+topHtml+"</div>");
+							// 摘要长度优化
+                            var text = $('.lead_infor_right').find('p')[1].innerText;
+                            if(text.length > 42){
+                                text = text.substring(0, 42) + "...";
+                            }
+                            $(".lead_infor_right").find("p")[1].innerHTML = text;
+                            //超链长度优化
+                            var url = $('.lead_infor_right').find('p')[2].innerText;
+                            var a = $('.lead_infor_right').find('p')[2].innerHTML;
+                            a = a.substring(0, a.indexOf(">") + 1);
+                            if(url.length > 35){
+                                url = a + url.substring(0, 35) + "...</a>";
+                            }
+                            $(".lead_infor_right").find("p")[2].innerHTML = url;
+                            var url = $('.lead_infor_right').find('p')[3].innerText;
+                            var a = $('.lead_infor_right').find('p')[3].innerHTML;
+                            a = a.substring(0, a.indexOf(">") + 1);
+                            if(url.length > 35){
+                                url = a + url.substring(0, 35) + "...</a>";
+                            }
+                            $(".lead_infor_right").find("p")[3].innerHTML = url;
+                            //移动端删除空得P标签
+                            // $('.lead_infor_right').find('p')[1].remove();
+                            // $('.lead_infor_right').find('p')[2].remove();
+                            $('.Character_profile').next().remove();
+                        }
+					}
+					/* //框计算
+					if(data.frame != ""){
+						var frameHtml = "";
+						for(var j=0; j<data.frame.length; j++){
+							frameHtml += "<iframe frameborder='0' scrolling='no' src='" + data.frame[j].url +"' height='"+data.frame[j].iframeHeight  +"' width='100%'/>";
+						}
+						$("#frame").html(frameHtml);
+						$("#frame").show();
+					} */
+				}
+	    	 }
+	     },  
+	     error:function(){
+
+         }
+	 });
+});
+
+//置顶  手机版样式兼容处理
+function topMobileCssParse(html){
+	//模版1标识   service-relative h2
+	//模版2标识   service-relative .work-table
+	//模版3标识   special-list
+	//模版4标识   Character_profile
+	//模版5标识   policy
+	//模版6标识   template_imglist
+
+	//1
+	if(html.indexOf("service-relative h2") != -1){
+		var css = "<style>@media all and (max-width: 1024px) {";
+			css+= ".topbox {display:block;width:100%;padding:.2rem .4rem;box-sizing:border-box;margin:10px 0%;}";
+			css+= ".service-relative h1 {margin-bottom: 10px;font-size: 16px;color: #666;}";
+			css+= ".service-relative h2 a {font-size: 14px;color: #4aa237;margin-right: 5px;text-decoration: underline;line-height: 30px;}";
+			css+= ".service-relative center img{width:100%;}";
+			css+= ".service-relative p {margin-top: 15px;}";
+			css+= "}</style>";
+		html+= css;
+	}
+	//2
+	if(html.indexOf("service-relative .work-table") != -1){
+		var css = "<style>@media all and (max-width: 1024px) {";
+			css+= ".topbox {display:block;width:100%;padding:.2rem .4rem;box-sizing:border-box;margin:10px 0%;}";
+			css+= ".service-relative h1{font-size:18px;max-width: 145px;height: 22px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;}";
+			css+= ".service-relative .work-in{height:14px;position:relative;}";
+			css+= ".service-relative .work-in a {font-size: 14px;text-decoration: underline;color: #4aa237;position: absolute;right: 10px;top: -22px;display: inline-block;}";
+			css+= ".topbox table {margin: 10px 0 10px;border-collapse: collapse;display: table;}";
+			css+= ".topbox table tr td:first-child{width:80%;}";
+			css+= ".topbox table tr td:last-child{width:20%;}";
+			css+= ".topbox td {padding: 5px 10px;border: 1px solid #DDD;}";
+			css+= ".topbox table tr td:first-child {width: 75%;}";
+			css+= ".topbox table tr td:last-child {width: 25%;}";
+			css+= "}</style>";
+		html+= css;
+	}
+	//3
+	if(html.indexOf("special-list") != -1){
+		var css = "<style>@media all and (max-width: 1024px) {";
+			css+= ".topbox2 {width:100%;padding:.2rem .4rem;box-sizing:border-box;margin:10px 0%;border: 2px solid #4aa237;clear: both;display: table;}";
+			css+= ".service-relative .special-top, .special-bottom {padding: 7px;}";
+			css+= ".service-relative .special-info {color: #999;line-height: 180%;margin-bottom: 7px;margin-top: 5px;}";
+			css+= ".topbox2 center img{width:100%;}";
+			css+= ".service-relative .special-title2 {background: #f3f3f3;border-bottom: 1px solid #dedede;height: 30px;line-height: 30px;font-size: 14px;font-weight: bold;text-indent: 20px;}";
+			css+= ".service-relative .special-list ul li {width:46%;height: 77px;border-radius: 3px;border: 1px solid #d9d9d9;padding: 5px;display: inline-block;margin: 0 2% 5%;float: left;box-shadow: 1px 1px 1px #e0e0e0;box-sizing:border-box;text-align:center;}";
+			css+= ".service-relative .special-list ul li p {font-size: 13px;font-weight: bold;text-align: center;margin-top: 5px;margin-bottom: 10px;}";
+			css+= ".service-relative .special-list ul li .button {display:inline-block;background: #ff9900;text-align: center;height: 24px;line-height: 24px;color: #fff;border-radius: 2px;width: 90%;margin: 0 auto;cursor: pointer;}";
+			css+= "}</style>";
+		html+= css;
+	}
+	//4
+	if(html.indexOf("Character_profile") != -1){
+		var css = "";
+		//自定义	领导人信息
+		if(html.indexOf("topbox {margin-top: 30px") != -1){
+			css = "<style>@media all and (max-width: 1024px) {";
+			css+= ".Character_profile {height: 90px;width:100%;padding:.2rem .4rem;box-sizing:border-box;margin:10px 0;}";
+			css+= ".lead_infor{margin-right: -1.55367232%;margin-left: -1.55367232%;overflow: hidden;}";
+			css+= ".lead_infor_left {margin-right: 0;width:25%;position: relative;min-height: 1px;padding-right: 1.55367232%;padding-left: 1.55367232%;box-sizing: border-box;}";
+			css+= ".lead_infor_right {width:75%;position: relative;min-height: 1px;padding-right: 1.55367232%;padding-left: 1.55367232%;box-sizing: border-box;}";
+			css+= ".lead_infor_left img{width:100%!important;height:auto!important;}";
+			css+= ".Character_profile p {margin: 0;line-height: 18px;font-size: 12px;color: #333;}";
+			css+= "}</style>";
+		}else{
+			css = "<style>@media all and (max-width: 1024px) {";
+			css+= ".Character_profile {height: auto;width:100%;padding:.2rem .4rem;box-sizing:border-box;margin:10px 0%;}";
+			css+= ".lead_infor{margin-right: -1.55367232%;margin-left: -1.55367232%;overflow: hidden;}";
+			css+= ".lead_infor_left {margin-right: 0;width:25%;position: relative;min-height: 1px;padding-right: 1.55367232%;padding-left: 1.55367232%;box-sizing: border-box;}";
+			css+= ".lead_infor_right {width:75%;position: relative;min-height: 1px;padding-right: 1.55367232%;padding-left: 1.55367232%;box-sizing: border-box;}";
+			css+= ".lead_infor_left img{width:100%!important;height:auto!important;}";
+			css+= "}</style>";
+		}
+		html+= css;
+	}
+	//5
+	if(html.indexOf("policy") != -1){
+		var css = "<style>@media all and (max-width: 1024px) {";
+			css+= ".topbox {height: 90px;width:100%;padding:.2rem .4rem;box-sizing:border-box;margin:10px 0%;}";
+			css+= ".policy-left {margin-top: 15px;width: 30%;float: left;margin-right: 20px;}";
+			css+= ".policy-left img{width: 100%;height:auto;}";
+			css+= ".policy-right {margin-top: 15px;}";
+			css+= ".policy-right p {font-size: 12px;}";
+			css+= ".policy-right a {font-size: 13px;}";
+			css+= ".policy-right em {margin-left: 3px;margin-right: 3px;}";
+			css+= "}</style>";
+		html+= css;
+	}
+	//自定义
+	//大图
+	if(html.indexOf("<p style=") != -1){
+		var css = "<style>@media all and (max-width: 1024px) {";
+			css+= ".topwords p:first-child a img {width: 100%!important;height: auto!important;}";
+			css+= "}</style>";
+		html+= css;
+	}
+	return html;
+}
+
+
+
+//纠错词和拼音词
+$(function(){
+	var siteCode = "bm61000001";
+	var qt = "监管信息化";
+	$.ajax({
+		type : "get", 
+		async:true,
+		url : "word?method=json&qt=" + encodeURIComponent(qt)+"&siteCode="+siteCode,  
+		dataType : "json",
+		success : function(data){ 
+			//纠错词//////////////////////////////////////////////
+			if(data.debugWords != ""){
+				var debugWord = "";
+				for(var i=0; i<data.debugWords.length; i++){
+					debugWord += data.debugWords[i];
+				}
+				//调用
+				debug(debugWord);
+			}
+	    	
+			//拼音搜索词//////////////////////////////////////////////////////////
+			if(data.pinyinWords != ""){
+				var pinyinWord = "";
+	    	    for(var i=0; i<data.pinyinWords.length; i++){
+	    	    	pinyinWord += data.pinyinWords[i] + " ";
+	    	    }	    	    
+	    	    //调用
+	    	    pinyin(pinyinWord);
+			}
+			
+			//大众词//////////////////////////////////////////////////////////
+			if(data.popularWords != ""){
+				var words="";				
+				$.each(data.popularWords,function(i,n){ 
+					if(words=="")
+						words=words+n;
+					else
+						words=words+","+n;
+							
+				}); 
+				showPopularInfo(words);
+			}
+		}, error:function(){  
+			console.log("接口插件请求数据失败!");
+		}  
+	});
+});
+
+
+//纠错搜索方法(通过纠错词去查询结果返回列表)开始======================================
+function debug(debugWord){
+	var siteCode = "bm61000001";
+	var qt = "监管信息化";
+	var database = "zcfb";
+	var qtPasser = encodeURIComponent(qt);
+	var encodeDebugWord = encodeURIComponent(debugWord);
+	$.ajax({
+		type: "post",
+		url: "query",
+		data: { method:"json",siteCode: siteCode, qt: ""+ debugWord +"",pageSize: "5"},
+		dataType: "json",
+		success: function(data){	
+			var json = data;
+			if(json.response == "TRUE" && json.resultList != ""){
+				var html = "<div class=\"c-container\">";
+					html+= "<div class=\"title\">";
+					html+= "<i class=\"disib posr\"></i>";
+					html+= "您是不是要搜索：";
+					html+= "<a href=\"mobile?qt="+encodeDebugWord+"&siteCode="+siteCode+"&database="+database+"\">";
+					html+= "<span class=\"color-red\">";
+					html+= debugWord;
+					html+= "</span>";
+					html+= "</a>";
+					html+= "</div>";
+					html+= "<div class=\"num\">";
+					//html+= "包含<span class=\"color-red\">"+ debugWord + "</span> 的结果约"+json.totalHits+"条";
+					html+= "</div>";
+					html+= "</div>";
+				//列表  
+				$.each(json.resultList, function(k, kv){
+					if(k < 3){
+						//显示字段
+						var encodeTitle = encodeURIComponent(kv.title);
+						var location = k+1;
+						
+						html+= "<div class=\"c-container relatedOne\">";
+						html+= "<a target=\"_blank\" href=\"view?qt="+qtPasser+"&location="+location+"&reference="+kv.reference+"&url="+kv.encodeUrl+"&title="+encodeTitle+"&database="+database+"\" class=\"txt_color c-title\">";
+						html+= kv.dreTitle;
+						html+= "</a>";
+						html+= "<a target=\"_blank\" href=\"view?qt="+qtPasser+"&location="+location+"&reference="+kv.reference+"&url="+kv.encodeUrl+"&title="+encodeTitle+"&database="+database+"\" class=\"text c-line-clamp3\">";
+						html+= kv.summary;
+						html+= "</a>";
+						html+= "<a target=\"_blank\" class=\"link\" href=\"view?qt="+qtPasser+"&location="+location+"&reference="+kv.reference+"&url="+kv.encodeUrl+"&title="+encodeTitle+"&database="+database+"\">"+kv.domainSiteName+"</a> - "+kv.docDate;
+						html+= "</div>";
+					}
+				});
+				$("#debugword").html(html);
+				$("#debugword").show();
+				$(".no_result").hide();
+			}else{
+				console.log("no debug pinyinword!");
+			}
+		}, error:function(){  
+			console.log("ERROR: debug search!");
+		}
+	});
+}
+//纠错搜索方法(通过纠错词去查询结果返回列表)结束======================================
+
+//拼音搜索方法(通过拼音词去查询结果返回列表)开始======================================
+function pinyin(pinyinWord){
+	var siteCode = "bm61000001";
+	var qt = "监管信息化";
+	var database = "zcfb";
+	var qtPasser = encodeURIComponent(qt);
+	var encodePinyinWord=encodeURIComponent(pinyinWord);
+	$.ajax({
+		type: "post",
+		url: "query",
+		data: { method:"json",siteCode: siteCode, qt: ""+ pinyinWord +"",pageSize: "5"},
+		dataType: "json",
+		success: function(data){
+			var json = data;
+			if(json.response == "TRUE" && json.resultList != ""){
+				var html = "<div class=\"c-container\">";
+				html+= "<div class=\"title\">";
+				html+= "<i class=\"disib posr\"></i>";
+				html+= "您是不是要搜索：";
+				html+= "<a href=\"mobile?qt="+encodePinyinWord+"&siteCode="+siteCode+"&database="+database+"\">";
+				html+= "<span class=\"color-red\">";
+				html+= pinyinWord;
+				html+= "</span>";
+				html+= "</a>";
+				html+= "</div>";
+				html+= "<div class=\"num\">";
+				//html+= "包含<span class=\"color-red\">"+ pinyinWord + "</span> 的结果约"+json.totalHits+ "条";
+				html+= "</div>";
+				html+= "</div>";
+				
+				//列表  
+				$.each(json.resultList, function(k, kv){
+					if(k < 3){
+						//显示字段
+						var encodeTitle = encodeURIComponent(kv.title);
+						var location = k+1;
+						
+						html+= "<div class=\"c-container relatedOne\">";
+						html+= "<a target=\"_blank\" href=\"view?qt="+qtPasser+"&location="+location+"&reference="+kv.reference+"&url="+kv.encodeUrl+"&title="+encodeTitle+"&database="+database+"\" class=\"txt_color c-title\">";
+						html+= kv.dreTitle;
+						html+= "</a>";
+						html+= "<a target=\"_blank\" href=\"view?qt="+qtPasser+"&location="+location+"&reference="+kv.reference+"&url="+kv.encodeUrl+"&title="+encodeTitle+"&database="+database+"\" class=\"text c-line-clamp3\">";
+						html+= kv.summary;
+						html+= "</a>";
+						html+= "<a target=\"_blank\" class=\"link\" href=\"view?qt="+qtPasser+"&location="+location+"&reference="+kv.reference+"&url="+kv.encodeUrl+"&title="+encodeTitle+"&database="+database+"\">"+kv.domainSiteName+"</a> - "+kv.docDate;
+						html+= "</div>";
+					}
+				});
+				$("#pinyinword").html(html);
+				$("#pinyinword").show();
+				$(".no_result").hide();
+			}else{
+				console.log("no search pinyinword!");
+			}
+		}, error:function(){  
+			console.log("ERROR: pinyin search!");
+		}  
+	});
+}
+//拼音搜索方法(通过拼音词去查询结果返回列表)结束======================================
+	
+//大众词
+function showPopularInfo(words){
+	var siteCode = "bm61000001";
+	var database = "zcfb";
+	var encodeWords=encodeURIComponent(words);
+	$.ajax({
+		type:"post",
+		url:"query",
+		data:{method:"json",siteCode: siteCode,qt:""+words+"",pageSize:"5"},
+		dataType:"json",
+		success:function(data){
+			var json=data;
+			if(json.response == "TRUE" && json.resultList != "" && json.resultList.length > 0){
+				var word = words;
+				if(word.length > 15){
+					word = word.substring(0,15) + "...";
+				}
+				var html = "<div class=\"txt_color c-title\">";
+					html+= "<a class=\"txt_color\" href=\"javascript:void(0)\" style=\"cursor: default;\">";
+					html+= "您是不是要搜索：";
+					html+= "<a href=\"s?qt="+encodeWords+"&siteCode="+siteCode+"&database="+database+"\" style='display:inline-block;vertical-align:bottom'>";
+					html+= "<span class=\"color-red\">";
+					html+= word;
+					html+= "</span>";
+					html+= "</a>";
+					html+= "</div>";
+					html+="<div class=\"content\">";
+				$.each(json.resultList, function(k, kv){
+					//显示字段
+					/* 	var disPlayTitle = passerTitle(kv.dreTitle,45); */
+					var disPlayTitle=passerHtmlStr(kv.dreTitle,23);
+					var encodeUrl=kv.encodeUrl;
+					var encodeTitle = encodeURIComponent(kv.title);
+					var summary=disableHtmlStr(kv.summary);
+				    var location = k+1;
+					if(k == 0 && kv.includeImg == 1){
+						html+= "<a target=\"_blank\" class=\"text txt-color c-line-clamp1\" href=\"view?qt="+encodeWords+"&location="+location+"&reference="+kv.reference+"&url="+encodeUrl+"&title="+encodeTitle+"&database="+database+"&siteCode="+siteCode+"\">";
+						html+= disPlayTitle;
+						html+= "</a>";
+						html+= "<div class=\"c-row img\">";
+						html+= "<a href=\"javascript:void(0)\" class=\"c-img c-img-s c-span3\">";
+						html+= "<img src=\"img?reference="+kv.reference+"&database="+database+"&type=1&imgType=.jpg&siteCode="+siteCode+"\" alt=\"\">";
+						html+= "</a>";
+						html+= "<a href=\"javascript:void(0)\" class=\"leader-info c-span9\">";
+						html+= "<p class=\"text c-line-clamp3\">";
+						html+= summary;
+						html+= "</p>";
+						html+= "<p class=\"text fl link \">";
+						html+= "<span>"+kv.domainSiteName+"</span>- "+kv.docDate;
+						html+= "</p>";
+						html+= "</a>";
+						html+= "</div>";
+					}else{
+						html+= "<a target=\"_blank\" href=\"view?qt="+encodeWords+"&location="+location+"&reference="+kv.reference+"&url="+encodeUrl+"&title="+encodeTitle+"&database="+database+"&siteCode="+siteCode+"\" class=\"text short line\">";
+						html+= "<div  class=\"every_new c-line-clamp1\">";
+						html+= disPlayTitle;
+						html+= "</div>";
+						html+= "<span class=\"link\" >"+kv.domainSiteName+" -</span>";
+						html+= "<span class=\"time\" >"+kv.docDate+"</span>";
+						html+= "</a>";
+					}
+				});
+				html += "</div>";
+				
+				$("#popularword").html(html);
+				$("#popularword").show();
+				$(".no_result").hide();
+			}else{
+				console.log("no search popularword!");
+			}
+		}, error:function(){  
+			console.log("ERROR: popular search!");
+		}
+	});
+}
+
+
+
+</script>
+<!DOCTYPE html>
+<html>
+<head lang="en">
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>国家粮食和物资储备局搜索结果</title>
+    <link rel="stylesheet" href="mobile/css/base.css"/>
+    <link rel="stylesheet" href="mobile/css/swiper.min.css"/>
+    <link rel="stylesheet" href="mobile/css/page.css"/>
+    <link rel="stylesheet" href="skin?siteCode=bm61000001&mobile=1"/>
+    <link rel="stylesheet" href="mobile/css/picture.css"/>
+    <link rel="stylesheet" href="mobile/css/video.css"/>
+    <script>
+        document.documentElement.style.fontSize=document.documentElement.clientWidth/20+'px';
+    </script>
+</head>
+<body>
+<div class="wrap">
+	<!--页头开始-->
+    <div class="head">
+<div class="logo-m" style="text-align: center;padding-top: 10px;padding-bottom: 10px;/* margin-top: 10px; */">
+    <a href="http://www.lswz.gov.cn/"><img src="http://www.lswz.gov.cn/html/xhtml/images/logo-index.png" style="width: 300px;"></a >
+     </div>
+    	<!--搜索框开始-->
+        <div class="search-box">
+            <form action="mobile" method="get">
+            	<input type="hidden" name="siteCode" value="bm61000001" id="siteCode"/>
+           		<input type="hidden" name="database" value="zcfb" id="database"/>
+                <input id="qt" type="search" name="qt" value="监管信息化" autocomplete="off"/>
+                <input id="search-b" type="submit" class="s-icon" value="">
+            </form>
+            <div id="search-ul-box" class="search-ul-box posa">
+                <ul class="search-ul w100">
+                </ul>
+                <div class="sug-close posr">
+                    <div id="close" class="close posa">关闭</div>
+                </div>
+            </div>
+        </div>
+    	<!--搜索框结束-->
+        <!--导航条开始-->
+        <div class="navbar swiper-container posr textC">
+            <div class="swiper-wrapper clearfix">
+			
+				<a class="swiper-slide" href="mobile?database=all&siteCode=bm61000001&qt=监管信息化" style="width: 32px;">全部</a>
+			
+				<a class="swiper-slide" href="mobile?database=news&siteCode=bm61000001&qt=监管信息化" style="width: 64px;">新闻中心</a>
+			
+				<a class="swiper-slide" href="mobile?database=gzdt&siteCode=bm61000001&qt=监管信息化" style="width: 64px;">工作动态</a>
+			
+				<a class="swiper-slide" href="mobile?database=ywpd&siteCode=bm61000001&qt=监管信息化" style="width: 64px;">业务频道</a>
+			
+				<a class="swiper-slide" href="mobile?database=djgz&siteCode=bm61000001&qt=监管信息化" style="width: 64px;">党建工作</a>
+			
+				<a class="swiper-slide checked" href="javascript:void(0)" style="width: 64px;">政策发布</a>
+			
+				<a class="swiper-slide" href="mobile?database=tzgg&siteCode=bm61000001&qt=监管信息化" style="width: 64px;">通知公告</a>
+			
+				<a class="swiper-slide" href="mobile?database=xxgk&siteCode=bm61000001&qt=监管信息化" style="width: 96px;">政府信息公开</a>
+			
+            </div>
+        </div>
+        <!--导航条结束-->
+    </div>
+    <!--页头结束-->
+    
+    <!-- 信息列表开始 -->
+    <div class="whole" style="display:block;">
+    	<!-- 拼音搜索开始 -->
+    	<div id="pinyinword" style="display: none;"></div>
+    	<!-- 拼音搜索结束 -->
+    	<!-- 拼音搜索开始 -->
+    	<div id="debugword" style="display: none;"></div>
+    	<!-- 拼音搜索结束 -->
+    	<!--框计算开始-->
+        <div class="top_img c-container" id="frame" style="display: none;"></div>
+        <!--框计算结束-->
+        <!--置顶开始-->
+        <div class="c-container" id="topwords" style="display: none;"></div>
+        <!--置顶结束-->
+        <!--最新消息开始-->
+        <div class="c-container lastest-news" id="lastest_news" style="display: none;"></div>
+        <!-- 大众词 -->
+        <div class="c-container lastest-news" id="popularword" style="display: none;"></div>
+        <!--图片搜索开始-->
+        <div class="c-container dream" id="imgSearchResults" style="display: none;"></div>
+        <!--图片搜索结束-->
+        <!--视频搜索开始-->
+        <div class="c-container dream" id="videoSearchResults" style="display: none;"></div>
+        <!--视频搜索结束-->
+        <!--最新消息结束-->
+        
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=1&reference=216481_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CA2FBBEDFE42CDE9DFFF77BC1BF608CABBD2DA8D925C5E1D036BB7E913A6978AA3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%912014%E5%B9%B4%E7%B2%AE%E9%A3%9F%E6%B5%81%E9%80%9A%E7%9B%91%E7%9D%A3%E6%A3%80%E6%9F%A5%E5%B7%A5%E4%BD%9C%E8%A6%81%E7%82%B9%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	关于印发2014年粮食流通监督检查工作要点的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=1&reference=216481_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CA2FBBEDFE42CDE9DFFF77BC1BF608CABBD2DA8D925C5E1D036BB7E913A6978AA3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%912014%E5%B9%B4%E7%B2%AE%E9%A3%9F%E6%B5%81%E9%80%9A%E7%9B%91%E7%9D%A3%E6%A3%80%E6%9F%A5%E5%B7%A5%E4%BD%9C%E8%A6%81%E7%82%B9%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	　　（二）提升<font color=red>监管</font>手段。分类分步提升<font color=red>监管</font><font color=red>信息化</font>水平。<font color=red>信息化</font>试点省份，要全力配合国家粮食局搞好库存粮食识别代码试点，探索粮食库存可追溯动态<font color=red>监管</font>；<font color=red>信息化</font>水平较高的省份启动粮食<font color=red>监管</font><font color=red>信息化</font>建设工作，在...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=1&reference=216481_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CA2FBBEDFE42CDE9DFFF77BC1BF608CABBD2DA8D925C5E1D036BB7E913A6978AA3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%912014%E5%B9%B4%E7%B2%AE%E9%A3%9F%E6%B5%81%E9%80%9A%E7%9B%91%E7%9D%A3%E6%A3%80%E6%9F%A5%E5%B7%A5%E4%BD%9C%E8%A6%81%E7%82%B9%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2014-04-02
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=2&reference=274522_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C5EACD4DA482F5A21B544DA0E0DF6C59C16C0F8FBC158288357CE4A8CAC0D1B5E3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2023%E5%B9%B4%E5%A4%8F%E5%AD%A3%E7%B2%AE%E6%B2%B9%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	关于切实做好2023年夏季粮油收购工作的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=2&reference=274522_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C5EACD4DA482F5A21B544DA0E0DF6C59C16C0F8FBC158288357CE4A8CAC0D1B5E3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2023%E5%B9%B4%E5%A4%8F%E5%AD%A3%E7%B2%AE%E6%B2%B9%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	强化警示震慑作用。持续巩固拓展粮食购销领域<font color=red>监管</font><font color=red>信息化</font>建设和应用成效，政策性粮食收购要全面使用<font color=red>信息化</font>系统，确保粮库<font color=red>信息</font>系统通过省级平台或央企平台与国家平台互联互通。粮食行业协会及中介组织要加强...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=2&reference=274522_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C5EACD4DA482F5A21B544DA0E0DF6C59C16C0F8FBC158288357CE4A8CAC0D1B5E3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2023%E5%B9%B4%E5%A4%8F%E5%AD%A3%E7%B2%AE%E6%B2%B9%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2023-04-28
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=3&reference=288173_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C6D60D9FAC17D11015C01BD41DF0752E5E87F3FDD1B5D99225D6A551AD270AF9B3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2025%E5%B9%B4%E7%B2%AE%E9%A3%9F%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	关于切实做好2025年粮食收购工作的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=3&reference=288173_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C6D60D9FAC17D11015C01BD41DF0752E5E87F3FDD1B5D99225D6A551AD270AF9B3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2025%E5%B9%B4%E7%B2%AE%E9%A3%9F%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	严格落实粮食购销领域<font color=red>监管</font><font color=red>信息化</font>建设和应用要求，政策性粮食收购全面使用<font color=red>信息化</font>系统。要压紧压实安全...和执法<font color=red>监管</font>，维护良好市场秩序 要强化政策宣传解读，及时发布收购进度、价格等<font color=red>信息</font>，主动回应社会关切...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=3&reference=288173_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C6D60D9FAC17D11015C01BD41DF0752E5E87F3FDD1B5D99225D6A551AD270AF9B3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2025%E5%B9%B4%E7%B2%AE%E9%A3%9F%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2025-05-20
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=4&reference=283610_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C6B2D64A8F062F64DCC5EF2544E357FA3B2251B4D54A9E0A15C4723CB141A65073E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2024%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	关于切实做好2024年秋粮收购工作的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=4&reference=283610_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C6B2D64A8F062F64DCC5EF2544E357FA3B2251B4D54A9E0A15C4723CB141A65073E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2024%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	、<font color=red>信息化</font>穿透式<font color=red>监管</font>等手段，提高检查效率。要充分发挥12315、12325热线“前哨”作用，及时...应急响应机制，共同妥善处置重点难点问题。要严格落实粮食购销领域<font color=red>监管</font><font color=red>信息化</font>建设和应用要求，政策性粮食...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=4&reference=283610_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C6B2D64A8F062F64DCC5EF2544E357FA3B2251B4D54A9E0A15C4723CB141A65073E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2024%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2024-09-25
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=5&reference=276273_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C9AE7C337EE46647C6C88E4695B17E38BD5430142FFBE72235D6A551AD270AF9B3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2023%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	关于切实做好2023年秋粮收购工作的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=5&reference=276273_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C9AE7C337EE46647C6C88E4695B17E38BD5430142FFBE72235D6A551AD270AF9B3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2023%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	领域<font color=red>监管</font><font color=red>信息化</font>建设和应用要求，政策性粮食收购全面应用<font color=red>信息化</font>系统，确保数据实时互联互通、准确反映业务...上海总部，各省、自治区、直辖市、计划单列市分行，国家金融监督管理总局各<font color=red>监管</font>局，各铁路局集团公司，各...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=5&reference=276273_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C9AE7C337EE46647C6C88E4695B17E38BD5430142FFBE72235D6A551AD270AF9B3E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2023%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2023-09-15
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=6&reference=272217_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CD0CF0A9B9B163F585880C62A3166D9CE3EBDB26CB6013E01BFB7319599F3FA353E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2022%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	关于切实做好2022年秋粮收购工作的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=6&reference=272217_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CD0CF0A9B9B163F585880C62A3166D9CE3EBDB26CB6013E01BFB7319599F3FA353E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2022%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	大力推进<font color=red>监管</font><font color=red>信息化</font>建设和应用，中央和省级储备秋粮收购全面使用<font color=red>信息化</font>系统开展业务，确保粮库<font color=red>信息</font>系统和...做好统计监测工作，定期发布秋粮生产、质量、收购、价格等相关<font color=red>信息</font>，引导农民适时适价售粮、企业均衡...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=6&reference=272217_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CD0CF0A9B9B163F585880C62A3166D9CE3EBDB26CB6013E01BFB7319599F3FA353E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E5%88%87%E5%AE%9E%E5%81%9A%E5%A5%BD2022%E5%B9%B4%E7%A7%8B%E7%B2%AE%E6%94%B6%E8%B4%AD%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2022-09-13
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=7&reference=248536_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C0B55FA5EFBB6B8456C88E4695B17E38B40EA4634DDC0169B47C0CC0DD030CE493E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E7%BB%9F%E7%AD%B9%E6%8E%A8%E8%BF%9B%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E4%BF%A1%E6%81%AF%E5%8C%96%E5%BB%BA%E8%AE%BE%E7%9A%84%E6%8C%87%E5%AF%BC%E6%84%8F%E8%A7%81&database=zcfb&siteCode=bm61000001">
+	                	关于统筹推进粮食和物资储备<font color=red>信息化</font>建设的指导意见
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=7&reference=248536_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C0B55FA5EFBB6B8456C88E4695B17E38B40EA4634DDC0169B47C0CC0DD030CE493E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E7%BB%9F%E7%AD%B9%E6%8E%A8%E8%BF%9B%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E4%BF%A1%E6%81%AF%E5%8C%96%E5%BB%BA%E8%AE%BE%E7%9A%84%E6%8C%87%E5%AF%BC%E6%84%8F%E8%A7%81&database=zcfb&siteCode=bm61000001">
+	                	统计分析、日常<font color=red>监管</font>、质量监测、平时调度、工作部署与业务培训等提供支撑服务。以<font color=red>信息化</font>推动理念、职能和方式... <font color=red>信息化</font>是保障国家粮食安全、履行国家储备安全核心职能的重要支撑，是加快行业系统深化改革、转型发展...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=7&reference=248536_cf1ce99d10bb4bb1b90a49871aeceb28&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3C0B55FA5EFBB6B8456C88E4695B17E38B40EA4634DDC0169B47C0CC0DD030CE493E11AA46E315677D&title=%E5%85%B3%E4%BA%8E%E7%BB%9F%E7%AD%B9%E6%8E%A8%E8%BF%9B%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E4%BF%A1%E6%81%AF%E5%8C%96%E5%BB%BA%E8%AE%BE%E7%9A%84%E6%8C%87%E5%AF%BC%E6%84%8F%E8%A7%81&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2020-01-15
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=8&reference=291703_4a5242e27193440386ef68900b29db95&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CF7FEC954BA330E5A2DA8EA029235F29B82A30D0904FE6548146B878743FDC0A23E11AA46E315677D&title=%E5%9B%BD%E5%AE%B6%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E7%B2%AE%E9%A3%9F%E7%BB%8F%E8%90%A5%E5%8F%B0%E8%B4%A6%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	国家粮食和物资储备局关于印发粮食经营台账管理办法的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=8&reference=291703_4a5242e27193440386ef68900b29db95&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CF7FEC954BA330E5A2DA8EA029235F29B82A30D0904FE6548146B878743FDC0A23E11AA46E315677D&title=%E5%9B%BD%E5%AE%B6%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E7%B2%AE%E9%A3%9F%E7%BB%8F%E8%90%A5%E5%8F%B0%E8%B4%A6%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	3年。 第十三条&ensp;鼓励粮食经营主体通过<font color=red>信息化</font>方式建立粮食经营台账。如粮食经营主体会计账...&ensp;粮食经营主体应当按规定报送粮食购进、储存、销售等基本数据和有关情况。鼓励通过<font color=red>信息化</font>...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=8&reference=291703_4a5242e27193440386ef68900b29db95&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CF7FEC954BA330E5A2DA8EA029235F29B82A30D0904FE6548146B878743FDC0A23E11AA46E315677D&title=%E5%9B%BD%E5%AE%B6%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E7%B2%AE%E9%A3%9F%E7%BB%8F%E8%90%A5%E5%8F%B0%E8%B4%A6%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2026-01-01
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=9&reference=292711_4a5242e27193440386ef68900b29db95&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CA418AA28216CA97C5880C62A3166D9CEC05E927AD0E63B0BD1B8675C0DD509A73E11AA46E315677D&title=%E5%9B%BD%E5%AE%B6%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E7%B2%AE%E9%A3%9F%E4%BC%81%E4%B8%9A%E4%BF%A1%E7%94%A8%E7%9B%91%E7%AE%A1%E5%8A%9E%E6%B3%95%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	国家粮食和物资储备局关于印发粮食企业信用<font color=red>监管</font>办法的通知
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=9&reference=292711_4a5242e27193440386ef68900b29db95&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CA418AA28216CA97C5880C62A3166D9CEC05E927AD0E63B0BD1B8675C0DD509A73E11AA46E315677D&title=%E5%9B%BD%E5%AE%B6%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E7%B2%AE%E9%A3%9F%E4%BC%81%E4%B8%9A%E4%BF%A1%E7%94%A8%E7%9B%91%E7%AE%A1%E5%8A%9E%E6%B3%95%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+	                	企业信用状况，依法依规开展的分级分类<font color=red>监管</font>。 第四条&ensp;粮食企业信用<font color=red>信息</font>，包括企业登记注册基本...<font color=red>信息</font>； （三）国家粮食和物资储备局认定的其他符合严重失信的情形。 第十一条&ensp;信用<font color=red>监管</font>平台...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=9&reference=292711_4a5242e27193440386ef68900b29db95&url=816D9628B2B6451D853D316CC93C0325780D267CB3F62082B7E4BF3FD1467D3CA418AA28216CA97C5880C62A3166D9CEC05E927AD0E63B0BD1B8675C0DD509A73E11AA46E315677D&title=%E5%9B%BD%E5%AE%B6%E7%B2%AE%E9%A3%9F%E5%92%8C%E7%89%A9%E8%B5%84%E5%82%A8%E5%A4%87%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E7%B2%AE%E9%A3%9F%E4%BC%81%E4%B8%9A%E4%BF%A1%E7%94%A8%E7%9B%91%E7%AE%A1%E5%8A%9E%E6%B3%95%E7%9A%84%E9%80%9A%E7%9F%A5&database=zcfb&siteCode=bm61000001">
+                        
+                            国家粮食和物资储备局
+                        
+                    </a>
+	                - 2026-03-14
+	            </div>
+	        </div>
+		
+			<div class="c-container discuss project">
+	            <div class="title">
+	                <span class="project_title">政策发布</span>
+	                <a target="_blank" class="txt_color c-title" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=10&reference=267402_784eb0f6a684494496cb6e78d48db215&url=816D9628B2B6451D479EDC1E9A1E79538B9B0C08D4D7513585944FDA16878F8DE249EDE9943F7E5A4A205A16654FC5BD2F3F584AB389E8143E11AA46E315677D&title=%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%9C%B0%E6%96%B9%E7%B2%AE%E9%A3%9F%E5%82%A8%E5%A4%87%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95&database=zcfb&siteCode=bm61000001">
+	                	上海市地方粮食储备安全管理办法
+	                </a>
+	            </div>
+	            <div class="content">
+	                <a target="_blank" class="text c-line-clamp3" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=10&reference=267402_784eb0f6a684494496cb6e78d48db215&url=816D9628B2B6451D479EDC1E9A1E79538B9B0C08D4D7513585944FDA16878F8DE249EDE9943F7E5A4A205A16654FC5BD2F3F584AB389E8143E11AA46E315677D&title=%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%9C%B0%E6%96%B9%E7%B2%AE%E9%A3%9F%E5%82%A8%E5%A4%87%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95&database=zcfb&siteCode=bm61000001">
+	                	履行储备职责的，粮食物资储备部门可以约谈其主要负责人。 第三十六条（<font color=red>信息化</font><font color=red>监管</font>） 市粮食物资储备...制，开展粮食异地储备、产销对接，实现粮食储备<font color=red>信息</font>互通、<font color=red>监管</font>互动、执法互助、检验结果互认，提高...
+	                </a>
+	                <a target="_blank" class="link" href="view?qt=%E7%9B%91%E7%AE%A1%E4%BF%A1%E6%81%AF%E5%8C%96&location=10&reference=267402_784eb0f6a684494496cb6e78d48db215&url=816D9628B2B6451D479EDC1E9A1E79538B9B0C08D4D7513585944FDA16878F8DE249EDE9943F7E5A4A205A16654FC5BD2F3F584AB389E8143E11AA46E315677D&title=%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%9C%B0%E6%96%B9%E7%B2%AE%E9%A3%9F%E5%82%A8%E5%A4%87%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95&database=zcfb&siteCode=bm61000001">
+                        
+                            www.gov.cn
+                        
+                    </a>
+	                - 2021-09-01
+	            </div>
+	        </div>
+		
+        <!--相关搜索开始-->
+        <div class="rs c-container" id="relatedWords" style="display: none;"></div>
+        <!--相关搜索结束-->
+        <!--分页开始-->
+        <div id="page2" class="page" style="display: none;"></div>
+        <!--分页结束-->
+        <!--底部搜索框开始-->
+        <div class="search-bottom">
+		
+            <div class="search-box">
+				<input id="search-bottom-t" type="search" value="监管信息化"/>
+				<input id="search-bottom-b" type="button" class="s-icon" value="">
+                <div id="search-ul-box2" class="search-ul-box posa">
+                    <ul class="search-ul w100">
+                    </ul>
+                    <div class="sug-close posr">
+                        <div id="close2" class="close posa">关闭</div>
+                    </div>
+                </div>
+            </div>
+<iframe src="https://www.lswz.gov.cn/html/c2017112701/footer_search_mob.shtml" marginheight="0" marginwidth="0" frameborder="0" width="100%" height="40"></iframe>
+        </div>
+        <!--底部搜索框结束-->
+    </div>
+	<!-- 信息列表开始 -->
+	
+    <!--无搜索结果开始-->
+    <div class="no_result c-container"  style="display:none;" >
+        
+		
+           <div class="no_result_img" style="margin-left:100px;width:100px;">
+				<img src="search/images/noresult.png" width="118px" height="118px"/>
+			</div><br/>
+			<p style="font-size:14px;line-height:180%;font-family:'微软雅黑';">
+                <strong>
+                    <span style="color:#005192;font-size:18px;margin-left:45px;">抱歉！没有找到相关结果</span><br> </strong>
+					<span style="font-family:'微软雅黑';">
+                    <div class="no—result_tip" style="margin-top:10px;font-size:17px;color:#737373;margin-left:45px;">建议：</div>
+					 <div class="no—result_tip" style="margin-top:10px;font-size:17px;color:#737373;margin-left:45px;">1.请检查您输入的字词是否有误。</div>
+					 <div class="no—result_tip" style="margin-top:10px;font-size:17px;color:#737373;margin-left:45px;">2.请您尝试简化输入的字词。</div>
+					 <div class="no—result_tip" style="margin-top:10px;font-size:17px;color:#737373;margin-left:45px;">3.请您尝试用相似或常见的字词。</div>
+					</span>
+               
+            </p>
+        
+    </div>
+    <!--无搜索结果结束-->
+    <!--回到顶部开始-->
+    <div id="backtop" class="backtop"></div>
+    <!--回到顶部结束-->
+    <div class="footer textC w100 bkf">
+         
+    </div>
+</div>
+<script src="mobile/js/swiper.min.js"></script>
+<script src="mobile/js/search_box.js"></script>
+<script src="mobile/js/page.js"></script>
+
+
+<!-- PHPStat Start1 -->
+<!-- <script language="JavaScript">var _trackDataType = 'web';var _trackData = _trackData || [];</script>
+<script type="text/javascript" charset="utf-8" id="phpstat_js_id_10000063" src="//120.76.215.72/phpstat/count/10000063/10000063.js"></script><noscript><img src="//120.76.215.72/phpstat/count/10000063/10000063.php" alt="PHPStat Analytics"/></noscript> -->
+<!--/PHPStat End -->
+    <script>
+        $(document).ready(function() {
+            $("body").find("*").contents().each(function() {
+                if (this.nodeType === 3) {
+                    var text = $(this).text();
+                    var replacedText = text.replace(/新闻中心/g, '新闻发布');
+                    if (replacedText !== text) {
+                        $(this).replaceWith(replacedText);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "regreport": {
+    "menu": "监管上报",
+    "description": "监管上报管理",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "uploaders": {
+      "title": "上报通道（上传方式）",
+      "signers": "令牌签名（access_token）",
+      "hint": "P0 为模拟上传器（mock）：只生成报文并落库留痕，不接入真实省 / 国家平台。失败上报已由调度器按间隔自动重试（默认每 10 分钟）；本页「重试」为手动补跑。默认非严格模式下，失败仍返回成功响应并置「失败」状态并进入重试队列（断点续传）。"
+    },
+    "action": {
+      "add": "新增上报",
+      "edit": "编辑上报",
+      "send": "上报",
+      "retry": "重试",
+      "sendOk": "上报成功",
+      "retryOk": "重试成功",
+      "queuedRetry": "已受理；上报失败将自动重试（断点续传）"
+    },
+    "field": {
+      "reportType": "上报类型",
+      "period": "上报周期",
+      "status": "状态",
+      "sentAt": "上报时间",
+      "attempts": "尝试次数",
+      "lastFeedback": "最近反馈",
+      "lastCode": "错误码",
+      "lastMessage": "错误信息",
+      "nextRetryAt": "下次重试时间"
+    },
+    "validation": {
+      "reportTypeRequired": "上报类型不能为空"
+    },
+    "interfaces": {
+      "open": "上报接口目录",
+      "title": "上报接口目录",
+      "hint": "内置只读：逐条对应官方上传接口清单（2020 规范 25 个、2022 规范 41 个）。编号与名称以官方原文为准，取不到者标注「待甲方」；「取数模块」为本地映射（非官方字段），仅示意 data 由哪个业务模块取数。",
+      "colNumber": "接口编号",
+      "colName": "接口名称",
+      "colCategory": "类目",
+      "colVersion": "适用版本",
+      "colSource": "取数模块",
+      "version": "规范版本",
+      "versionAll": "全部版本",
+      "category": "类目",
+      "categoryAll": "全部类目",
+      "empty": "无可显示的接口",
+      "templateTitle": "报文模板（data 字段）",
+      "templateHint": "在上方选中一条接口，查看其报文 data 字段清单",
+      "templateLoading": "加载中…",
+      "templateMissing": "归档原文未含该接口字段表",
+      "fieldKey": "字段标识",
+      "fieldTitle": "中文名",
+      "fieldRequired": "必填",
+      "fieldRule": "备注",
+      "validateSection": "上报预检",
+      "validateHint": "粘贴待上报的 data 记录（JSON 数组），按该接口 2020 官方字段表预检；仅在本窗口内校验，不落库、不写审计。",
+      "validatePlaceholder": "[\n  { \"hwdm\": \"HW001\", \"lspzdm\": \"1310101\", \"lsxzdm\": \"1\", \"shnd\": \"2025\", \"gb\": \"156\", \"cd\": \"110000\", \"lqgsdwdm\": \"91310000MA1FL00000\", \"glfs\": \"01\", \"scdd\": \"1\", \"clfs\": \"1\", \"hwzt\": \"1\", \"rcsj\": \"2025-10-01 08:00:00\", \"czbz\": \"i\", \"zhgxsj\": \"2025-10-01 08:00:00\" }\n]",
+      "validateRun": "校验",
+      "validateClear": "清空",
+      "validateInvalidJson": "JSON 解析失败：请粘贴一个有效的 JSON 数组。",
+      "validateValid": "全部合规",
+      "validateResult": "预检结果",
+      "validateRecords": "记录数 {{n}}",
+      "validateInvalidRecords": "不合规记录 {{n}}",
+      "validateIssueIndex": "记录序号",
+      "validateIssueField": "字段",
+      "validateIssueCode": "问题代码",
+      "validateIssueMessage": "说明",
+      "validateEmpty": "未发现问题",
+      "validateRules": "问题码说明"
+    }
+  }
+}

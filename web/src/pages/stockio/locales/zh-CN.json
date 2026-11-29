@@ -1,0 +1,45 @@
+{
+  "stockio": {
+    "menu": "出入库与轮换",
+    "description": "出入库 / 轮换作业单据：类型（入库 / 出库 / 轮换 / 倒仓）、品种、数量、单证号、对方单位、计划与实际时间及状态流转",
+    "searchPlaceholder": "搜索仓房 / 品种 / 单证号 / 对方单位",
+    "empty": "暂无单据",
+    "action": {
+      "add": "新增单据",
+      "edit": "编辑单据",
+      "confirm": "确认",
+      "cancel": "作废"
+    },
+    "field": {
+      "warehouse": "仓房",
+      "variety": "品种",
+      "kind": "单据类型",
+      "qty": "数量",
+      "unit": "单位",
+      "docNo": "单证号",
+      "counterparty": "对方单位",
+      "planAt": "计划时间",
+      "occurredAt": "实际发生时间",
+      "status": "状态",
+      "operator": "经办人",
+      "remark": "备注"
+    },
+    "kind": {
+      "in": "入库",
+      "out": "出库",
+      "rotate": "轮换",
+      "transfer": "倒仓"
+    },
+    "status": {
+      "draft": "草稿",
+      "done": "已完成",
+      "canceled": "已作废"
+    },
+    "confirmConfirm": "确认该单据已完成出入库 / 轮换作业？",
+    "confirmCancel": "确认作废该单据？作废后不可再操作。",
+    "validation": {
+      "warehouseRequired": "仓房不能为空",
+      "kindRequired": "请选择单据类型"
+    }
+  }
+}

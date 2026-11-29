@@ -1,0 +1,95 @@
+{
+  "wfdesign": {
+    "menu": "Flow Design",
+    "description": "Design BPMN process definitions and handle approval instances",
+    "tab": {
+      "defs": "Definitions",
+      "insts": "Instances"
+    },
+    "nodeKind": {
+      "start": "Start",
+      "approval": "Approval",
+      "exclusive": "Condition",
+      "end": "End"
+    },
+    "graph": {
+      "title": "Flow preview",
+      "hint": "Read-only preview: nodes are colored by kind, a primary border marks the current node.",
+      "empty": "No nodes to display"
+    },
+    "def": {
+      "add": "New definition",
+      "edit": "Edit definition",
+      "searchPlaceholder": "Search key / name / status",
+      "validate": "Validate",
+      "validateOk": "Validation passed",
+      "validateFail": "Validation failed, see errors",
+      "invalidJson": "Definition is not valid JSON",
+      "jsonOk": "JSON is valid",
+      "field": {
+        "key": "Key",
+        "name": "Name",
+        "status": "Status",
+        "version": "Version",
+        "definition": "Definition (JSON)"
+      },
+      "status": {
+        "draft": "Draft",
+        "published": "Published",
+        "disabled": "Disabled"
+      }
+    },
+    "inst": {
+      "add": "Start instance",
+      "detail": "Approval detail",
+      "searchPlaceholder": "Search title / key / business key",
+      "statusAll": "All statuses",
+      "currentNodes": "Current nodes",
+      "doneNodes": "Completed nodes",
+      "noVars": "No process variables",
+      "noVotes": "No votes yet",
+      "notRunning": "This instance has finished and can no longer be operated.",
+      "approver": "Countersign approver",
+      "toNode": "Roll back to node",
+      "comment": "Comment",
+      "commentPlaceholder": "Enter a comment (optional)",
+      "field": {
+        "title": "Title",
+        "defKey": "Definition key",
+        "status": "Status",
+        "current": "Current node",
+        "bizType": "Business type",
+        "businessKey": "Business key",
+        "vars": "Variables",
+        "votes": "Votes",
+        "history": "History"
+      },
+      "status": {
+        "running": "Running",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "action": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "countersign": "Countersign",
+        "rollback": "Roll back",
+        "escalate": "Escalate"
+      },
+      "create": {
+        "def": "Definition",
+        "defPlaceholder": "Select a definition",
+        "instTitle": "Title",
+        "bizType": "Business type",
+        "businessKey": "Business key",
+        "vars": "Variables (JSON)"
+      },
+      "validation": {
+        "defRequired": "Please select a definition",
+        "titleRequired": "Title is required",
+        "varsInvalid": "Variables are not valid JSON"
+      }
+    }
+  }
+}

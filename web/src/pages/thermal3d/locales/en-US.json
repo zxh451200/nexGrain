@@ -1,0 +1,90 @@
+{
+  "thermal3d": {
+    "menu": "3D Temperature Field",
+    "description": "Three-dimensional grain temperature field colored by heat to locate hot spots",
+    "empty": "No temperature field data",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "tab": {
+      "field": "3D Field",
+      "airflow": "Airflow Simulation"
+    },
+    "kpi": {
+      "max": "Max temperature",
+      "maxHint": "Peak across the field",
+      "min": "Min temperature",
+      "minHint": "Lowest reading",
+      "avg": "Average temperature",
+      "avgHint": "All sample points",
+      "hot": "Hot points",
+      "hotHint": "At or above hot threshold"
+    },
+    "legend": {
+      "title": "Temperature distribution",
+      "low": "Low",
+      "high": "High",
+      "hot": "Overheated"
+    },
+    "airflow": {
+      "form": {
+        "title": "Ventilation parameters",
+        "description": "Enter grain dimensions, duct type and fan parameters to estimate airflow distribution and cooling progress (read-only)",
+        "submit": "Run simulation",
+        "running": "Simulating…",
+        "reset": "Reset"
+      },
+      "field": {
+        "lengthM": "Length (m)",
+        "widthM": "Width (m)",
+        "heightM": "Height (m)",
+        "ductCount": "Duct count",
+        "fanFlowM3H": "Fan flow (m³/h)",
+        "fanPressurePa": "Fan pressure (Pa)",
+        "airTempC": "Inlet air temp (℃)",
+        "grainTempC": "Grain temp (℃)",
+        "targetTempC": "Target temp (℃)",
+        "moisturePct": "Moisture (%)",
+        "durationH": "Duration (h)",
+        "grain": "Grain",
+        "duct": "Duct type"
+      },
+      "grain": {
+        "paddy": "Paddy",
+        "wheat": "Wheat",
+        "corn": "Corn"
+      },
+      "duct": {
+        "floor": "Floor duct",
+        "surface": "Surface",
+        "vertical": "Vertical pipe"
+      },
+      "result": {
+        "title": "Results",
+        "avgSpeed": "Avg speed",
+        "maxSpeed": "Max speed",
+        "airflow": "Achievable flow",
+        "pressureDrop": "Bed pressure drop",
+        "flowRatio": "Achievable flow ratio",
+        "efficiency": "Airflow efficiency",
+        "coolingHours": "Estimated cooling",
+        "predictedTemp": "Predicted grain temp",
+        "frontHeight": "Cooling front height",
+        "deadZones": "Dead-zone cells",
+        "grid": "Grid",
+        "warnings": "Notes"
+      },
+      "unit": {
+        "mps": "m/s",
+        "pa": "Pa",
+        "m3h": "m³/h",
+        "h": "h",
+        "c": "℃",
+        "m": "m",
+        "percent": "%",
+        "cells": "cells"
+      },
+      "empty": "Fill in the parameters and click \"Run simulation\" to see results",
+      "hint": "Simplified engineering model for training and trend analysis, not a CFD replacement or safety basis."
+    }
+  }
+}

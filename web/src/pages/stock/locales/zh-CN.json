@@ -1,0 +1,73 @@
+{
+  "stock": {
+    "menu": "库存台账",
+    "description": "库存台账管理",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增库存",
+      "edit": "编辑库存",
+      "export": "导出"
+    },
+    "field": {
+      "warehouse": "仓房",
+      "grainType": "粮食品种",
+      "quantity": "数量",
+      "unit": "单位",
+      "batchNo": "批次号",
+      "inDate": "入库日期"
+    },
+    "validation": {
+      "warehouseRequired": "仓房不能为空"
+    },
+    "lifecycle": {
+      "action": "保管生命周期",
+      "title": "保管账卡生命周期",
+      "description": "{{warehouse}} 的保管账卡生命周期与轮换建议。",
+      "descriptionShort": "保管账卡生命周期与轮换建议。",
+      "inDate": "入库时间",
+      "asOf": "截至时间",
+      "storage": "储存年限",
+      "yearsValue": "已储存 {{years}} 年",
+      "rotation": "轮换状态",
+      "overdue": "已超期，需轮换",
+      "normal": "未超期",
+      "noDate": "未填写入库日期，无法判断储存年限。"
+    },
+    "loss": {
+      "action": "损溢核算",
+      "title": "储存损耗溢余核算",
+      "description": "按国粮仓规〔2025〕296 号核算储存损耗与溢余（合理 / 超合理）。",
+      "preview": "试算",
+      "save": "生成损溢单",
+      "positionCode": "货位代码",
+      "bizDate": "业务日期",
+      "reason": "损溢原因",
+      "isOil": "食用植物油（不计水杂减增量）",
+      "inQty": "入库数量（公斤）",
+      "outQty": "出库数量（公斤）",
+      "inMoisture": "入库水分（%）",
+      "inImpurity": "入库杂质（%）",
+      "flatMoisture": "平仓水分（%）",
+      "flatImpurity": "平仓杂质（%）",
+      "outMoisture": "出库水分（%）",
+      "outImpurity": "出库杂质（%）",
+      "naturalLossRate": "定额自然损耗率（%）",
+      "flatQty": "平仓数量",
+      "storageLoss": "储存损耗",
+      "storageLossRate": "储存损耗率（%）",
+      "reasonableLoss": "合理损耗",
+      "excessLoss": "超耗",
+      "storageSurplus": "储存溢余",
+      "reasonableSurplus": "合理溢余",
+      "excessSurplus": "超合理溢余",
+      "verdictLabel": "结论",
+      "recent": "最近损溢单",
+      "verdict": {
+        "loss": "损耗",
+        "surplus": "溢余",
+        "balanced": "持平"
+      }
+    }
+  }
+}

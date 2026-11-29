@@ -1,0 +1,57 @@
+{
+  "kb": {
+    "menu": "领域知识库",
+    "description": "领域知识库智能体：管理标准 / 政策文档，切片检索并基于命中片段由 AI 作答",
+    "searchPlaceholder": "搜索标题 / 分类 / 标签",
+    "empty": "暂无文档",
+    "tab": {
+      "docs": "文档台账",
+      "ask": "智能问答"
+    },
+    "action": {
+      "add": "新增文档",
+      "edit": "编辑文档",
+      "view": "查看",
+      "rebuild": "重建索引",
+      "reindex": "重建该文档索引",
+      "seed": "导入内置标准"
+    },
+    "field": {
+      "title": "标题",
+      "category": "分类",
+      "content": "正文",
+      "tags": "标签",
+      "status": "状态"
+    },
+    "validation": {
+      "titleRequired": "标题不能为空"
+    },
+    "qa": {
+      "title": "智能问答",
+      "placeholder": "输入问题，例如：粮情测控系统有哪些技术要求？",
+      "ask": "提问",
+      "asking": "思考中…",
+      "counter": "{{curr}}/{{max}}",
+      "aiDisabled": "AI 未启用，当前仅展示命中的知识片段。",
+      "hint": "输入问题后点击提问，将先检索知识库，再由大模型基于命中片段作答。",
+      "hits": "命中片段（{{n}}）",
+      "hitsEmpty": "没有命中任何知识片段。",
+      "score": "评分 {{score}}",
+      "index": "{{docs}} 篇文档 · {{chunks}} 个片段",
+      "uncategorized": "未分类"
+    },
+    "detail": {
+      "title": "文档详情",
+      "description": "查看文档分类、标签与正文"
+    },
+    "reindex": {
+      "confirm": "确认重建全部文档的检索索引？",
+      "done": "已重建 {{n}} 个片段"
+    },
+    "seed": {
+      "confirm": "导入内置标准摘录到当前知识库？已存在的同名文档不会重复导入。",
+      "done": "已导入 {{n}} 篇标准摘录",
+      "none": "内置标准已存在，无需重复导入"
+    }
+  }
+}

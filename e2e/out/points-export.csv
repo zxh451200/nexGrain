@@ -1,0 +1,9 @@
+﻿device_code,zone,warehouse,point_type,unit,protocol,address,range,interval,alarm_high
+CO2-101,1区,1号仓,co2,ppm,MQTT,mqtt/co2,0~5000,1m,3000
+PH-301,3区,3号仓,ph,pH,Modbus,reg=10,0~14,10m,
+TC-101,1区,1号仓,temperature,℃,RS485,reg=1,0~50,5m,40
+TC-102,1区,1号仓,humidity,%RH,RS485,reg=2,0~100,5m,90
+TC-201,2区,2号仓,temperature,℃,RS485,reg=1,0~50,5m,40
+TC-202,2区,2号仓,humidity,%RH,RS485,reg=2,0~100,5m,90
+TC-301,3区,3号仓,temperature,℃,Modbus,reg=1,-10~50,5m,42
+W-401,4区,4号仓,weight,t,RS485,reg=3,0~100,1m,80

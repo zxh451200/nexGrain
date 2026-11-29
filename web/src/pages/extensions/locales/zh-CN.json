@@ -1,0 +1,56 @@
+{
+  "extensions": {
+    "menu": "技术选型与授权台账",
+    "description": "在系统内直接回答：是否立足开源、star 是否够多、有无授权风险、竞品 / 信创对标。",
+    "hint": "已安装插件的授权导入请到『系统管理 → 插件管理』。",
+    "sourceNote": "来源：docs-biz/11-开源选型与授权台账 与 docs-biz/06-部署与信创，更新时同步。",
+    "searchPlaceholder": "搜索组件名称 / 许可证",
+    "searchLabel": "搜索组件名称或许可证",
+    "empty": "没有匹配的记录",
+    "summary": "组件台账 {{c}} 项（已采用 / 评估中），禁选 {{b}} 项",
+    "tab": {
+      "components": "已采用组件",
+      "banned": "禁选清单（含替代品）",
+      "xc": "信创与授权结论"
+    },
+    "column": {
+      "name": "组件",
+      "kind": "类型",
+      "purpose": "用途",
+      "license": "许可证",
+      "commercial": "可商用",
+      "stars": "Star",
+      "status": "状态",
+      "repo": "仓库",
+      "reason": "禁选理由",
+      "alternative": "替代品",
+      "item": "维度",
+      "target": "目标",
+      "responsibility": "责任方",
+      "current": "现状"
+    },
+    "kind": {
+      "runtime": "运行时依赖",
+      "frontend": "前端库",
+      "capability": "能力层",
+      "engine": "引擎"
+    },
+    "commercial": {
+      "yes": "可商用",
+      "caution": "需注意",
+      "no": "禁止"
+    },
+    "status": {
+      "adopted": "已采用",
+      "evaluating": "评估中",
+      "banned": "禁选"
+    },
+    "resp": {
+      "framework": "框架方",
+      "user": "用户区"
+    },
+    "license": {
+      "pending": "待核"
+    }
+  }
+}

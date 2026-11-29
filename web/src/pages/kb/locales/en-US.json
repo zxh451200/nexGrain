@@ -1,0 +1,57 @@
+{
+  "kb": {
+    "menu": "Knowledge Base",
+    "description": "Domain knowledge agent: manage standard / policy docs, chunk & retrieve, and let AI answer grounded on matched snippets",
+    "searchPlaceholder": "Search title / category / tags",
+    "empty": "No documents yet",
+    "tab": {
+      "docs": "Documents",
+      "ask": "Ask AI"
+    },
+    "action": {
+      "add": "Add document",
+      "edit": "Edit document",
+      "view": "View",
+      "rebuild": "Rebuild index",
+      "reindex": "Reindex this document",
+      "seed": "Import built-in standards"
+    },
+    "field": {
+      "title": "Title",
+      "category": "Category",
+      "content": "Content",
+      "tags": "Tags",
+      "status": "Status"
+    },
+    "validation": {
+      "titleRequired": "Title is required"
+    },
+    "qa": {
+      "title": "Ask the knowledge base",
+      "placeholder": "Ask a question, e.g. what are the technical requirements for a grain-condition monitoring system?",
+      "ask": "Ask",
+      "asking": "Thinking…",
+      "counter": "{{curr}}/{{max}}",
+      "aiDisabled": "AI is not enabled; only matched knowledge snippets are shown.",
+      "hint": "Type a question and press Ask. The knowledge base is searched first, then the model answers grounded on the matched snippets.",
+      "hits": "Matched snippets ({{n}})",
+      "hitsEmpty": "No knowledge snippet matched.",
+      "score": "Score {{score}}",
+      "index": "{{docs}} docs · {{chunks}} snippets",
+      "uncategorized": "Uncategorized"
+    },
+    "detail": {
+      "title": "Document detail",
+      "description": "View category, tags and full content"
+    },
+    "reindex": {
+      "confirm": "Rebuild the index for all documents?",
+      "done": "Rebuilt {{n}} snippets"
+    },
+    "seed": {
+      "confirm": "Import built-in standard excerpts into this knowledge base? Existing titles are skipped.",
+      "done": "Imported {{n}} standard excerpts",
+      "none": "Built-in standards already present"
+    }
+  }
+}

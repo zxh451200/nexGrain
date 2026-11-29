@@ -1,0 +1,56 @@
+{
+  "videolink": {
+    "menu": "Video Networking",
+    "description": "Manage video networking",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add platform",
+      "edit": "Edit platform",
+      "check": "Check online rate",
+      "probe": "Signal probe"
+    },
+    "probe": {
+      "success": "Probe succeeded: {{total}} channels / {{online}} online",
+      "failed": "Signal probe failed"
+    },
+    "recordInfo": {
+      "action": "History replay",
+      "title": "History replay records",
+      "hint": "Query window: last 24 hours (GB/T 28181 RecordInfo signaling; not persisted, no media stream)",
+      "empty": "No replay records",
+      "sumNum": "{{count}} total",
+      "failHint": "Signaling query failed",
+      "col": {
+        "name": "Name",
+        "deviceId": "Channel ID",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "type": "Type",
+        "fileSize": "File size"
+      }
+    },
+    "field": {
+      "platform": "Platform",
+      "channelNo": "Channel No.",
+      "onlineRate": "Online Rate",
+      "status": "Status",
+      "platformIp": "Platform IP",
+      "platformPort": "Platform Port",
+      "platformId": "Platform ID",
+      "deviceId": "Device ID",
+      "deviceUser": "Device user",
+      "devicePassword": "Device password",
+      "devicePasswordHint": "Encrypted at rest on the server (stored as ciphertext, never returned); leave blank to keep the current password."
+    },
+    "validation": {
+      "platformRequired": "Platform is required"
+    },
+    "status": {
+      "normal": "Normal",
+      "abnormal": "Abnormal",
+      "failed": "Probe failed",
+      "hint": "Below 95% online rate is abnormal; set by \"Check online rate\" or \"Signal probe\"."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+/**
+ * nexGrain 粮情检测小程序 —— 语义色与设计令牌
+ * 约定：页面/组件只引用这里的变量或 var(--*) 自定义属性，不写死色值。
+ * 本文件只声明变量与混合，不产出 CSS 规则（避免被 uni.scss 注入后重复输出）。
+ */
+
+/* 品牌 / 语义色 */
+$color-primary: #1f7a3f;          // 主色（粮食绿）
+$color-primary-weak: #e8f3ec;     // 主色浅底
+$color-success: #2f9e44;          // 成功 / 正常
+$color-success-weak: #e7f6ea;
+$color-warning: #e8930c;          // 警告 / 关注（黄）
+$color-warning-weak: #fdf3e0;
+$color-danger: #d92d20;           // 危险 / 报警（红）
+$color-danger-weak: #fdeceb;
+$color-info: #2f6feb;             // 信息
+$color-info-weak: #eaf1fe;
+
+/* 文字 / 背景 / 边框 */
+$color-text: #1f2429;
+$color-text-secondary: #5c6672;
+$color-text-muted: #8a9299;
+$color-text-inverse: #ffffff;
+$color-bg: #f5f6f8;
+$color-surface: #ffffff;
+$color-border: #e6e8ec;
+$color-divider: #f0f1f4;
+
+/* 尺寸令牌 */
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+$space-xs: 8rpx;
+$space-sm: 16rpx;
+$space-md: 24rpx;
+$space-lg: 32rpx;
+$tap-min: 88rpx;                  // 触控区域 ≥ 44px（=88rpx @375 基准）
+
+/* 把令牌暴露为 CSS 自定义属性（在 App.vue 全局样式中通过 @include 输出一次） */
+@mixin theme-css-vars {
+  --color-primary: #{$color-primary};
+  --color-primary-weak: #{$color-primary-weak};
+  --color-success: #{$color-success};
+  --color-success-weak: #{$color-success-weak};
+  --color-warning: #{$color-warning};
+  --color-warning-weak: #{$color-warning-weak};
+  --color-danger: #{$color-danger};
+  --color-danger-weak: #{$color-danger-weak};
+  --color-info: #{$color-info};
+  --color-info-weak: #{$color-info-weak};
+  --color-text: #{$color-text};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-muted: #{$color-text-muted};
+  --color-bg: #{$color-bg};
+  --color-surface: #{$color-surface};
+  --color-border: #{$color-border};
+  --color-divider: #{$color-divider};
+}

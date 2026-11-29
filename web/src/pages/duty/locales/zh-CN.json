@@ -1,0 +1,24 @@
+{
+  "duty": {
+    "menu": "值班交接",
+    "description": "值班交接班记录：班次、值班人、交接时间与交接事项",
+    "searchPlaceholder": "搜索班次 / 值班人",
+    "empty": "暂无值班记录",
+    "confirmHandover": "确认记录本次交接班时间？",
+    "action": {
+      "add": "新增值班记录",
+      "edit": "编辑值班记录",
+      "export": "导出",
+      "handover": "交接班"
+    },
+    "field": {
+      "shift": "班次",
+      "keeper": "值班人",
+      "handoverAt": "交接时间",
+      "note": "备注"
+    },
+    "validation": {
+      "shiftRequired": "班次不能为空"
+    }
+  }
+}

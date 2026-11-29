@@ -1,0 +1,85 @@
+{
+  "device": {
+    "menu": "设备台账",
+    "tab": { "ledger": "设备台账", "points": "设备点表" },
+    "description": "设备类型、型号、通信协议与安装位置台账",
+    "searchPlaceholder": "搜索设备名称 / 类型 / 型号",
+    "empty": "暂无设备记录",
+    "points": {
+      "title": "设备点表",
+      "description": "设备测点清单：编码、仓房、类型、协议与寻址",
+      "searchPlaceholder": "搜索设备编码 / 仓房 / 寻址",
+      "warehousePlaceholder": "仓房",
+      "protocolPlaceholder": "协议",
+      "empty": "暂无点表数据",
+      "import": "导入点表",
+      "template": "下载模板",
+      "export": "导出 CSV",
+      "edit": "编辑点表",
+      "library": {
+        "button": "标准点表库",
+        "title": "标准点表库（样例）",
+        "description": "依据 LS/T 国家标准整理的常见测点样例，供甲方在其上填写真机寻址；真机点表与现场联调待甲方提供。",
+        "hint": "共 {{total}} 条样例测点，分 {{groups}} 组；下载后可整库导入或按需裁剪。",
+        "count": "{{count}} 条",
+        "download": "下载全库 CSV"
+      },
+      "enabled": { "on": "启用", "off": "停用" },
+      "field": {
+        "deviceCode": "设备编码",
+        "zone": "分区",
+        "warehouse": "仓房",
+        "pointType": "测点类型",
+        "unit": "单位",
+        "protocol": "协议",
+        "address": "寻址",
+        "range": "量程",
+        "interval": "频率",
+        "alarmHigh": "报警上限",
+        "enabled": "启用状态"
+      },
+      "importDialog": {
+        "title": "导入点表",
+        "description": "粘贴 CSV 文本批量导入；表头固定为 device_code,zone,warehouse,point_type,unit,protocol,address,range,interval,alarm_high",
+        "templateHint": "不确定格式？先下载模板，按表头填写后再粘贴到下方。",
+        "csvLabel": "点表 CSV",
+        "csvPlaceholder": "粘贴含表头的 CSV 文本",
+        "csvRequired": "请先粘贴点表 CSV",
+        "submit": "开始导入",
+        "result": "导入完成：新增 {{created}} 条，更新 {{updated}} 条"
+      },
+      "editDialog": {
+        "description": "按 device_code 幂等更新该测点（等价于单条导入）。",
+        "deviceCodeHint": "设备编码是点表唯一标识（device_code 幂等键），此处只读；如需更换编码，请删除该测点后重新导入。"
+      },
+      "validation": {
+        "pointTypeRequired": "测点类型不能为空",
+        "alarmHighInvalid": "报警上限需为数字或留空"
+      }
+    },
+    "action": {
+      "add": "新增设备",
+      "edit": "编辑设备",
+      "export": "导出",
+      "online": "上线",
+      "offline": "下线"
+    },
+    "status": {
+      "online": "在线",
+      "offline": "离线"
+    },
+    "confirmOnline": "确认上线该设备？",
+    "confirmOffline": "确认下线该设备？",
+    "field": {
+      "name": "设备名称",
+      "kind": "设备类型",
+      "model": "型号",
+      "protocol": "通信协议",
+      "location": "安装位置",
+      "status": "状态"
+    },
+    "validation": {
+      "nameRequired": "设备名称不能为空"
+    }
+  }
+}

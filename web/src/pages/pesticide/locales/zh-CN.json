@@ -1,0 +1,57 @@
+{
+  "pesticide": {
+    "menu": "药剂管理",
+    "description": "药剂的入库、领用、归还与废弃全生命周期台账，关键环节双人复核并留痕",
+    "searchPlaceholder": "搜索药剂名称 / 批次号 / 状态",
+    "empty": "暂无药剂记录",
+    "action": {
+      "add": "新增药剂",
+      "edit": "编辑药剂",
+      "export": "导出",
+      "flow": "流转",
+      "ledger": "台账"
+    },
+    "state": {
+      "in_stock": "在库",
+      "issued": "已领用",
+      "scrapped": "已废弃"
+    },
+    "flow": {
+      "title": "药剂流转",
+      "action": "流转动作",
+      "reviewer": "复核人账号",
+      "reviewerPlaceholder": "复核人登录账号（与提交人不同）",
+      "reviewHint": "关键环节双人复核：填写复核人账号并选择「通过」，提交人取当前登录用户，二者须为不同账号。",
+      "approved": "复核结果",
+      "yes": "通过",
+      "no": "未通过",
+      "issue": "领用",
+      "return": "归还",
+      "scrap": "废弃"
+    },
+    "ledger": {
+      "title": "流转台账",
+      "empty": "暂无流转记录",
+      "occurredAt": "时间",
+      "action": "动作",
+      "fromState": "原状态",
+      "toState": "新状态",
+      "submitter": "提交人",
+      "reviewer": "复核人",
+      "approved": "复核结果",
+      "yes": "通过",
+      "no": "未通过"
+    },
+    "field": {
+      "name": "药剂名称",
+      "batchNo": "批次号",
+      "quantity": "数量",
+      "unit": "单位",
+      "action": "状态",
+      "occurredAt": "发生时间"
+    },
+    "validation": {
+      "nameRequired": "药剂名称不能为空"
+    }
+  }
+}

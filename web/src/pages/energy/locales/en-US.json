@@ -1,0 +1,61 @@
+{
+  "energy": {
+    "menu": "Energy & Carbon",
+    "description": "Energy logging and carbon estimation for grain storage (logbook and estimates only, no device control)",
+    "searchPlaceholder": "Search warehouse, meter, remark",
+    "empty": "No energy records yet",
+    "action": {
+      "add": "Add record",
+      "edit": "Edit record",
+      "export": "Export"
+    },
+    "field": {
+      "warehouse": "Warehouse / Area",
+      "meter": "Metering point",
+      "kind": "Energy type",
+      "value": "Usage",
+      "unit": "Unit",
+      "periodStart": "Start date",
+      "periodEnd": "End date",
+      "cost": "Cost (CNY)",
+      "remark": "Remark"
+    },
+    "kind": {
+      "all": "All types",
+      "electricity": "Electricity",
+      "water": "Water",
+      "gas": "Natural gas",
+      "steam": "Steam",
+      "diesel": "Diesel"
+    },
+    "filter": {
+      "warehouse": "Warehouse / Area",
+      "warehousePlaceholder": "Warehouse or area",
+      "dateRange": "Period"
+    },
+    "stat": {
+      "co2e": "Total carbon",
+      "co2eHint": "tCO₂e",
+      "electricity": "Total electricity",
+      "cost": "Total cost",
+      "costHint": "CNY",
+      "energyPerStock": "Energy per grain",
+      "energyPerStockHint": "kW·h/t"
+    },
+    "chart": {
+      "title": "Monthly energy and carbon trend",
+      "value": "Normalized usage",
+      "co2e": "Carbon (tCO₂e)"
+    },
+    "carbonNote": "Emission factors are sample values (electricity 0.5703 kgCO₂e/kWh, water 0.344 kgCO₂e/t, gas 2.1622 kgCO₂e/m³, steam 300 kgCO₂e/t, diesel 2.66 kgCO₂e/L); calibrate them against the local grid factor and gas/heat suppliers before production use.",
+    "unitHint": "Default unit: {{unit}}",
+    "stockHint": "Stock {{amount}} t",
+    "validation": {
+      "warehouseRequired": "Warehouse / area is required",
+      "kindRequired": "Energy type is required",
+      "valueInvalid": "Usage must be a number not less than 0",
+      "costInvalid": "Cost must be a number not less than 0",
+      "periodInvalid": "End date must not be earlier than start date"
+    }
+  }
+}

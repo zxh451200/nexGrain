@@ -1,0 +1,37 @@
+{
+    "name" : "nexGrain 粮情检测",
+    "appid" : "",
+    "description" : "nexGrain 粮情检测移动端（巡仓 / 粮情 / 报警 / 审批）",
+    "versionName" : "0.1.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    /* 仅启用 h5 + mp-weixin 两个平台 */
+    "mp-weixin" : {
+        /* 占位 appid（体验/开发）。上线前替换为自有小程序 appid */
+        "appid" : "touristappid",
+        "setting" : {
+            "urlCheck" : false,
+            "es6" : true,
+            "minified" : true,
+            "postcss" : true
+        },
+        "usingComponents" : true,
+        "optimization" : {
+            "subPackages" : true
+        }
+    },
+    "h5" : {
+        "title" : "nexGrain 粮情检测",
+        "router" : {
+            "mode" : "hash",
+            "base" : "./"
+        },
+        "devServer" : {
+            "port" : 5174
+        }
+    },
+    "uniStatistics" : {
+        "enable" : false
+    },
+    "vueVersion" : "3"
+}

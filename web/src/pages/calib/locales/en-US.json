@@ -1,0 +1,41 @@
+{
+  "calib": {
+    "menu": "Calibration & Lightning Inspection",
+    "description": "Instrument calibration / metrology traceability and lightning-grounding inspection register",
+    "searchPlaceholder": "Search name, type, device code",
+    "empty": "No data yet",
+    "action": { "add": "Add record", "edit": "Edit record", "export": "Export" },
+    "field": {
+      "name": "Name",
+      "kind": "Type",
+      "deviceCode": "Device code",
+      "checkDate": "Inspection date",
+      "nextDue": "Next due",
+      "result": "Result",
+      "remark": "Remark"
+    },
+    "validation": { "nameRequired": "Name is required" },
+    "due": {
+      "action": "Due check",
+      "title": "Due / overdue status",
+      "description": "Calibration validity and overdue status for {{name}}.",
+      "descriptionShort": "Calibration validity and overdue status.",
+      "daysLeft": "{{days}} day(s) left",
+      "overdueDays": "Overdue by {{days}} day(s)",
+      "dueToday": "Due today",
+      "normal": "Within validity",
+      "overdue": "Overdue",
+      "noDue": "No next due date set; due status cannot be determined."
+    },
+    "templates": {
+      "action": "Reference items & cycles",
+      "title": "Calibration / lightning reference items & cycles",
+      "description": "Built-in reference items, cycles and basis (pending local authority confirmation)",
+      "cycleMonths": "{{months}} month(s)",
+      "field": { "kind": "Type", "item": "Reference item", "cycle": "Reference cycle", "basis": "Reference basis", "confirmed": "Local confirmed" },
+      "confirmed": "Confirmed",
+      "unconfirmed": "Pending",
+      "empty": "No reference templates"
+    }
+  }
+}

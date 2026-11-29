@@ -1,0 +1,70 @@
+{
+  "base": {
+    "menu": "库房档案",
+    "description": "库区与仓房基础档案维护",
+    "searchPlaceholder": "搜索库房名称 / 库区 / 储粮品种",
+    "empty": "暂无库房档案",
+    "action": {
+      "add": "新增库房档案",
+      "edit": "编辑库房档案",
+      "export": "导出",
+      "enable": "启用",
+      "disable": "停用"
+    },
+    "status": {
+      "enabled": "启用",
+      "disabled": "停用"
+    },
+    "confirmEnable": "确认启用该库房？",
+    "confirmDisable": "确认停用该库房？",
+    "field": {
+      "name": "库房名称",
+      "zone": "所属库区",
+      "grainType": "储粮品种",
+      "capacity": "仓容",
+      "status": "状态",
+      "kqdm": "库区代码",
+      "cfdm": "仓房代码",
+      "ajdh": "廒间代号",
+      "hwdm": "货位代码",
+      "xzqh": "行政区划",
+      "jd": "经度",
+      "wd": "纬度",
+      "cflx": "仓房类型",
+      "cfzt": "粮仓状态"
+    },
+    "validation": {
+      "nameRequired": "库房名称不能为空"
+    },
+    "code": {
+      "title": "编码生成",
+      "description": "按 LS/T 1714-2018 由企业代码与各段顺序号生成库区/仓房/廒间/货位标识",
+      "open": "编码生成",
+      "modeTitle": "编码口径",
+      "modeHint": "两代口径：LS/T 1714-2018 原版与 2020 上报接口（仅仓房段位数不同）",
+      "mode": {
+        "ls-t-1714": "LS/T 1714-2018",
+        "interface-2020": "2020 上报接口"
+      },
+      "inputTitle": "输入",
+      "field": {
+        "enterprise": "仓储企业代码",
+        "area": "库区顺序码",
+        "house": "仓房顺序码",
+        "room": "廒间顺序码",
+        "location": "货位顺序码"
+      },
+      "ph": {
+        "enterprise": "18 位统一社会信用代码，如 91110000MA0123456X"
+      },
+      "resultTitle": "生成结果",
+      "resultEmpty": "请填写企业代码与各段顺序号",
+      "calculating": "计算中…",
+      "length": "{{n}} 位",
+      "lengthLine": "库区 {{area}} 位 / 仓房 {{house}} 位 / 廒间 {{room}} 位 / 货位 {{location}} 位",
+      "specTitle": "口径说明",
+      "differences": "两代口径差异",
+      "openItems": "存疑项（待甲方确认）"
+    }
+  }
+}

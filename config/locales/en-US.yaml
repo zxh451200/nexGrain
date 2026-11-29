@@ -1,0 +1,10 @@
+# User-area backend message override (survives upgrades): merged by key over framework core/i18n/locales.
+error:
+  regreport:
+    upload_failed: Upload failed; the record was marked failed and queued for retry
+  control:
+    dispatch_failed: Dispatch failed; the task was marked failed and will be retried with backoff
+  videolink:
+    probe_failed: Signal probe failed; the record was marked failed and lastProbeMessage was written
+  report:
+    compare_invalid: The client sealed-file CSV could not be parsed or has no comparable fields; please check and retry

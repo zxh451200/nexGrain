@@ -1,0 +1,33 @@
+{
+  "security": {
+    "menu": "Fire & Security",
+    "description": "Manage fire and security facilities",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add facility",
+      "edit": "Edit facility",
+      "trigger": "Raise alarm",
+      "ack": "Acknowledge",
+      "close": "Close"
+    },
+    "status": {
+      "normal": "Normal",
+      "alarm": "Alarm",
+      "acked": "Acknowledged",
+      "closed": "Closed"
+    },
+    "confirmTrigger": "Raise an alarm for this security event?",
+    "confirmAck": "Acknowledge this security event?",
+    "confirmClose": "Close this security event?",
+    "field": {
+      "name": "Facility Name",
+      "kind": "Facility Type",
+      "location": "Location",
+      "status": "Status"
+    },
+    "validation": {
+      "nameRequired": "Facility name is required"
+    }
+  }
+}

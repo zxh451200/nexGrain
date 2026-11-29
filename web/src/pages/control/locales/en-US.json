@@ -1,0 +1,67 @@
+{
+  "control": {
+    "menu": "Intelligent Control",
+    "description": "Manage control commands (reserved: register & decide only, no device dispatch)",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "tab": {
+      "ledger": "Control ledger",
+      "tasks": "Dispatch tasks"
+    },
+    "action": {
+      "add": "Add command",
+      "edit": "Edit command",
+      "issue": "Issue command",
+      "issueConfirm": "Issue this control command? It will be registered and one pending dispatch task will be queued (P0 registers and simulates only, no real device operations).",
+      "issueOk": "One dispatch task queued"
+    },
+    "field": {
+      "name": "Name",
+      "kind": "Kind",
+      "warehouse": "Warehouse",
+      "action": "Action",
+      "status": "Status",
+      "decision": "Decision",
+      "decidedAt": "Decided At"
+    },
+    "validation": {
+      "nameRequired": "Name is required"
+    },
+    "tasks": {
+      "title": "Dispatch tasks",
+      "description": "Dispatch queue for control commands: manual dispatch and failure retry (P0 registers and simulates only, no real device operations)",
+      "dispatchers": "Collector / Dispatcher",
+      "dispatchersHint": "P0 uses simulated dispatch: it only registers and records, and never operates a real device.",
+      "dispatchDueHint": "Dispatching due tasks now runs automatically on an interval (default every 5 minutes); this button is a manual re-run, up to 50 per batch. Failed tasks retry with backoff (checkpoint resume).",
+      "statusAll": "All statuses",
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "ack": "Acked",
+        "failed": "Failed"
+      },
+      "field": {
+        "control": "Control",
+        "warehouse": "Warehouse",
+        "action": "Action",
+        "status": "Status",
+        "attempts": "Attempts",
+        "lastFeedback": "Last code / message",
+        "nextRetryAt": "Next retry",
+        "sentAt": "Sent at"
+      },
+      "action": {
+        "dispatch": "Dispatch",
+        "retry": "Retry",
+        "dispatchOk": "Dispatched",
+        "queuedRetry": "Accepted; a failed dispatch will be retried automatically (checkpoint resume)",
+        "dispatchDue": "Manual re-run",
+        "dispatchDueOk": "Ran one manual pass: up to {{batch}} per batch"
+      },
+      "filter": {
+        "controlIdPlaceholder": "Filter by control ID"
+      },
+      "empty": "No dispatch tasks"
+    }
+  }
+}

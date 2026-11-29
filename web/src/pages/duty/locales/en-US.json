@@ -1,0 +1,24 @@
+{
+  "duty": {
+    "menu": "Shift Handover",
+    "description": "Shift handover records with shift, keeper, handover time, and notes",
+    "searchPlaceholder": "Search by shift or keeper",
+    "empty": "No duty records",
+    "confirmHandover": "Record the handover time for this shift?",
+    "action": {
+      "add": "Add duty record",
+      "edit": "Edit duty record",
+      "export": "Export",
+      "handover": "Handover"
+    },
+    "field": {
+      "shift": "Shift",
+      "keeper": "Keeper",
+      "handoverAt": "Handover at",
+      "note": "Notes"
+    },
+    "validation": {
+      "shiftRequired": "Shift is required"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "pesticide": {
+    "menu": "Pesticide Management",
+    "description": "Full-lifecycle ledger for pesticide intake, issue, return and disposal, with two-person review and tamper-evident trail",
+    "searchPlaceholder": "Search name / batch no. / state",
+    "empty": "No pesticide records",
+    "action": {
+      "add": "New pesticide",
+      "edit": "Edit pesticide",
+      "export": "Export",
+      "flow": "Transition",
+      "ledger": "Ledger"
+    },
+    "state": {
+      "in_stock": "In stock",
+      "issued": "Issued",
+      "scrapped": "Scrapped"
+    },
+    "flow": {
+      "title": "Pesticide transition",
+      "action": "Transition action",
+      "reviewer": "Reviewer account",
+      "reviewerPlaceholder": "Reviewer login (must differ from submitter)",
+      "reviewHint": "Two-person review for critical steps: enter the reviewer account and pick \"Approved\"; the submitter is the current user and must differ from the reviewer.",
+      "approved": "Review result",
+      "yes": "Approved",
+      "no": "Rejected",
+      "issue": "Issue",
+      "return": "Return",
+      "scrap": "Scrap"
+    },
+    "ledger": {
+      "title": "Transition ledger",
+      "empty": "No transition records",
+      "occurredAt": "Time",
+      "action": "Action",
+      "fromState": "From state",
+      "toState": "To state",
+      "submitter": "Submitter",
+      "reviewer": "Reviewer",
+      "approved": "Review result",
+      "yes": "Approved",
+      "no": "Rejected"
+    },
+    "field": {
+      "name": "Name",
+      "batchNo": "Batch no.",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "action": "State",
+      "occurredAt": "Occurred at"
+    },
+    "validation": {
+      "nameRequired": "Name is required"
+    }
+  }
+}

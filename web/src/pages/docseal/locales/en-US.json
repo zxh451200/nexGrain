@@ -1,0 +1,38 @@
+{
+  "docseal": {
+    "menu": "E-document seals",
+    "description": "Tamper-proof e-document seal ledger: hash-chain versions and self-consistency per module / document. Read-only.",
+    "searchPlaceholder": "Search module / document",
+    "empty": "No sealed documents",
+    "chainOk": "Chain OK",
+    "chainBroken": "Broken",
+    "chainVerified": "Verified",
+    "viewChain": "View seal chain",
+    "loading": "Loading",
+    "field": {
+      "module": "Module",
+      "docKey": "Document key",
+      "versions": "Versions",
+      "headHash": "Head hash",
+      "algorithm": "Hash algorithm",
+      "chainOk": "Integrity",
+      "updatedAt": "Last sealed",
+      "signature": "Signature"
+    },
+    "chain": {
+      "title": "Seal chain",
+      "empty": "No seal found for this document"
+    },
+    "spec": {
+      "title": "Seal specification"
+    },
+    "sig": {
+      "none": "Unsigned",
+      "valid": "{{alg}} valid",
+      "invalid": "Invalid signature",
+      "unverified": "{{alg}} unverified",
+      "partial": "Partially signed",
+      "count": "Signed {{signed}}/{{total}}"
+    }
+  }
+}

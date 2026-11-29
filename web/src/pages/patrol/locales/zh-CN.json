@@ -1,0 +1,57 @@
+{
+  "patrol": {
+    "menu": "智能巡仓",
+    "description": "管理巡仓任务、路线、检查项与异常上报",
+    "searchPlaceholder": "搜索仓房 / 路线 / 负责人",
+    "empty": "暂无巡仓任务",
+    "tab": { "tasks": "巡仓任务", "templates": "检查项模板" },
+    "action": {
+      "add": "新增巡仓任务",
+      "edit": "编辑巡仓任务",
+      "start": "开始巡仓",
+      "finish": "完成巡仓",
+      "detail": "任务详情",
+      "report": "上报"
+    },
+    "form": { "description": "填写仓房、路线、负责人与计划时间；开始 / 完成在任务详情里操作" },
+    "finish": {
+      "title": "完成巡仓",
+      "description": "为「{{warehouse}}」填写检查结论并完成本次巡仓",
+      "descriptionShort": "填写检查结论并完成本次巡仓"
+    },
+    "detail": { "title": "巡仓任务详情", "description": "任务信息、检查项明细与异常上报" },
+    "items": { "title": "检查项明细", "empty": "暂无检查项记录" },
+    "report": {
+      "title": "异常上报",
+      "done": "已上报 {{n}} 条检查项",
+      "pointPlaceholder": "选择检查点",
+      "selectItems": "勾选检查项",
+      "noItems": "该检查点暂无检查项",
+      "remarkPlaceholder": "备注（选填）"
+    },
+    "field": {
+      "warehouse": "仓房",
+      "route": "巡仓路线",
+      "assignee": "负责人",
+      "status": "状态",
+      "scheduledAt": "计划时间",
+      "startedAt": "开始时间",
+      "finishedAt": "完成时间",
+      "findings": "检查结论",
+      "point": "检查点",
+      "item": "检查项",
+      "result": "检查结果",
+      "remark": "备注"
+    },
+    "placeholder": {
+      "warehouse": "如：1号平房仓",
+      "route": "如：东区巡检路线",
+      "assignee": "如：张三",
+      "scheduledAt": "选择计划时间",
+      "findings": "填写本次巡仓结论"
+    },
+    "status": { "all": "全部状态", "pending": "待执行", "in_progress": "进行中", "done": "已完成" },
+    "result": { "normal": "正常", "abnormal": "异常", "na": "不适用" },
+    "validation": { "warehouseRequired": "仓房不能为空" }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "device": {
+    "menu": "Device Ledger",
+    "tab": { "ledger": "Device Ledger", "points": "Device Points" },
+    "description": "Device ledger with type, model, protocol, and location",
+    "searchPlaceholder": "Search by device, type, or model",
+    "empty": "No devices",
+    "points": {
+      "title": "Device Points",
+      "description": "Device point list: code, warehouse, type, protocol, and addressing",
+      "searchPlaceholder": "Search device code / warehouse / address",
+      "warehousePlaceholder": "Warehouse",
+      "protocolPlaceholder": "Protocol",
+      "empty": "No device points",
+      "import": "Import points",
+      "template": "Download template",
+      "export": "Export CSV",
+      "edit": "Edit point",
+      "library": {
+        "button": "Standard point library",
+        "title": "Standard Point Library (samples)",
+        "description": "Sample points organized per LS/T national standards, for the client to fill in real-device addressing; on-site point tables pending client input.",
+        "hint": "{{total}} sample points in {{groups}} groups; download to import the whole library or trim as needed.",
+        "count": "{{count}}",
+        "download": "Download full CSV"
+      },
+      "enabled": { "on": "Enabled", "off": "Disabled" },
+      "field": {
+        "deviceCode": "Device code",
+        "zone": "Zone",
+        "warehouse": "Warehouse",
+        "pointType": "Point type",
+        "unit": "Unit",
+        "protocol": "Protocol",
+        "address": "Address",
+        "range": "Range",
+        "interval": "Interval",
+        "alarmHigh": "Alarm high",
+        "enabled": "Status"
+      },
+      "importDialog": {
+        "title": "Import points",
+        "description": "Paste CSV text to import in bulk; the header must be device_code,zone,warehouse,point_type,unit,protocol,address,range,interval,alarm_high",
+        "templateHint": "Not sure about the format? Download the template, fill it in, then paste it below.",
+        "csvLabel": "Points CSV",
+        "csvPlaceholder": "Paste CSV text including the header row",
+        "csvRequired": "Paste the points CSV first",
+        "submit": "Start import",
+        "result": "Import done: {{created}} created, {{updated}} updated"
+      },
+      "editDialog": {
+        "description": "Updates this point idempotently by device_code (same as a single-row import).",
+        "deviceCodeHint": "The device code is the point's unique key (the device_code upsert key) and is read-only here; to change it, delete this point and re-import."
+      },
+      "validation": {
+        "pointTypeRequired": "Point type is required",
+        "alarmHighInvalid": "Alarm high must be a number or left empty"
+      }
+    },
+    "action": {
+      "add": "Add device",
+      "edit": "Edit device",
+      "export": "Export",
+      "online": "Bring online",
+      "offline": "Take offline"
+    },
+    "status": {
+      "online": "Online",
+      "offline": "Offline"
+    },
+    "confirmOnline": "Bring this device online?",
+    "confirmOffline": "Take this device offline?",
+    "field": {
+      "name": "Device name",
+      "kind": "Type",
+      "model": "Model",
+      "protocol": "Protocol",
+      "location": "Location",
+      "status": "Status"
+    },
+    "validation": {
+      "nameRequired": "Device name is required"
+    }
+  }
+}

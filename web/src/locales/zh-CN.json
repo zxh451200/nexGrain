@@ -1,0 +1,71 @@
+{
+  "plugin": {
+    "menu": "插件管理"
+  },
+  "videolink": {
+    "params": {
+      "action": "对接参数清单",
+      "title": "GB/T 28181 平台对接参数清单",
+      "description": "甲方待提供的平台对接参数（GB/T 28181-2022 必需项，按组列出，全部待确认）",
+      "required": "必填",
+      "optional": "可选",
+      "confirmed": "已确认",
+      "unconfirmed": "待甲方确认",
+      "empty": "暂无参数清单",
+      "count": "共 {{count}} 项",
+      "field": { "key": "参数标识", "basis": "依据", "example": "示例" }
+    }
+  },
+  "jobs": {
+    "type": {
+      "stock.export": "库存台账导出",
+      "base.export": "库房档案导出",
+      "device.export": "设备台账导出",
+      "quality.export": "质量检验导出",
+      "report.export": "报表台账导出",
+      "calib.export": "计量标定台账导出",
+      "safety.export": "安全记录导出",
+      "pesticide.export": "药剂台账导出",
+      "duty.export": "值班台账导出",
+      "energy.export": "能耗台账导出",
+      "emergency.export": "应急培训台账导出",
+      "masterdata.export": "主数据变更导出"
+    }
+  },
+  "report": {
+    "template": {
+      "official": {
+        "compare": {
+          "title": "比对盖章件",
+          "hint": "甲方盖章正式件到手后，人工录入 / OCR 成 CSV（含接口编号 / 字段标识 / 中文名称列即可）后粘贴到此处，一键与内置 25 张官方表样逐字段比对；只读、不落库、不审计。",
+          "pasteLabel": "甲方盖章件 CSV / 字段行",
+          "placeholder": "粘贴甲方盖章件导出的 CSV，例如：\n接口编号,字段标识,中文名称\n1101,dwdm,单位代码",
+          "run": "比对",
+          "invalid": "CSV 无法解析或没有可比对字段，请检查后重试",
+          "summary": "参与比对的表样 {{tables}} 张，字段 {{fields}} 条；一致 {{ok}}，差异 {{diff}}",
+          "colCode": "字段标识",
+          "colOurName": "我方名称",
+          "colTheirName": "甲方名称",
+          "colStatus": "状态",
+          "noDiff": "暂无差异",
+          "group": {
+            "matched": "一致",
+            "nameDiff": "名称不同",
+            "missingInOur": "甲方有 / 我方缺",
+            "extraInOurs": "我方有 / 甲方缺"
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "security": {
+      "times_one": "{{count}} 次",
+      "times_other": "{{count}} 次",
+      "minutes_one": "{{count}} 分钟",
+      "minutes_other": "{{count}} 分钟",
+      "times": "{{count}} 次",
+      "minutes": "{{count}} 分钟"
+    }
+  }
+}

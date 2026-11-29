@@ -1,0 +1,38 @@
+{
+  "quality": {
+    "menu": "质检化验",
+    "description": "粮食样品质量检验：水分、等级与检验结果",
+    "searchPlaceholder": "搜索样品编号 / 粮种 / 等级",
+    "empty": "暂无质检记录",
+    "action": {
+      "add": "新增质检记录",
+      "edit": "编辑质检记录",
+      "export": "导出"
+    },
+    "field": {
+      "sampleNo": "样品编号",
+      "grainType": "粮种",
+      "moisture": "水分",
+      "grade": "等级",
+      "result": "检验结果",
+      "sampledAt": "采样日期"
+    },
+    "validation": {
+      "sampleNoRequired": "样品编号不能为空"
+    },
+    "dispose": {
+      "action": "不合格处置",
+      "title": "不合格处置",
+      "description": "选择处置结论并提交，系统会同步落一条防篡改留痕。",
+      "confirm": "提交处置",
+      "result": "处置方式",
+      "current": "当前结论",
+      "done": "处置完成，留痕版本 v{{version}}"
+    },
+    "disposition": {
+      "qualified": "合格入库",
+      "degraded": "降等收购",
+      "rejected": "拒收退货"
+    }
+  }
+}

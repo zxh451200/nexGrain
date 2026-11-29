@@ -1,0 +1,48 @@
+{
+  "masterdata": {
+    "menu": "Master Data Changes",
+    "description": "Change requests, approvals, and audit trail for warehouse, grain type, position, and other master data and codes",
+    "searchPlaceholder": "Search by kind / code / name",
+    "empty": "No master data change records",
+    "confirmApprove": "Approve this change request?",
+    "confirmReject": "Reject this change request?",
+    "confirmApply": "Apply this change and record the effective time?",
+    "action": {
+      "add": "Add change request",
+      "edit": "Edit change request",
+      "export": "Export",
+      "approve": "Approve",
+      "reject": "Reject",
+      "apply": "Apply"
+    },
+    "kind": {
+      "warehouse": "Warehouse",
+      "grain_type": "Grain type",
+      "position": "Position",
+      "department": "Department",
+      "other": "Other"
+    },
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "applied": "Applied",
+      "rejected": "Rejected"
+    },
+    "field": {
+      "kind": "Kind",
+      "code": "Code",
+      "name": "Name",
+      "oldValue": "Before",
+      "newValue": "After",
+      "reason": "Reason",
+      "status": "Status",
+      "effectiveAt": "Effective at",
+      "operator": "Operator"
+    },
+    "validation": {
+      "kindRequired": "Kind is required",
+      "codeRequired": "Code is required",
+      "nameRequired": "Name is required"
+    }
+  }
+}

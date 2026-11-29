@@ -1,0 +1,95 @@
+{
+  "wfdesign": {
+    "menu": "流程设计",
+    "description": "BPMN 流程定义设计与审批实例处理",
+    "tab": {
+      "defs": "流程定义",
+      "insts": "审批实例"
+    },
+    "nodeKind": {
+      "start": "开始",
+      "approval": "审批",
+      "exclusive": "条件",
+      "end": "结束"
+    },
+    "graph": {
+      "title": "流程预览",
+      "hint": "只读预览：节点按类型着色，primary 边框表示当前节点。",
+      "empty": "没有可展示的节点"
+    },
+    "def": {
+      "add": "新建流程",
+      "edit": "编辑流程",
+      "searchPlaceholder": "搜索流程标识 / 名称 / 状态",
+      "validate": "校验",
+      "validateOk": "校验通过",
+      "validateFail": "校验未通过，请查看错误",
+      "invalidJson": "流程定义不是合法的 JSON",
+      "jsonOk": "JSON 格式正确",
+      "field": {
+        "key": "流程标识",
+        "name": "流程名称",
+        "status": "状态",
+        "version": "版本",
+        "definition": "流程定义（JSON）"
+      },
+      "status": {
+        "draft": "草稿",
+        "published": "已发布",
+        "disabled": "已停用"
+      }
+    },
+    "inst": {
+      "add": "发起审批",
+      "detail": "审批详情",
+      "searchPlaceholder": "搜索标题 / 流程标识 / 业务键",
+      "statusAll": "全部状态",
+      "currentNodes": "当前节点",
+      "doneNodes": "已完成节点",
+      "noVars": "暂无流程变量",
+      "noVotes": "暂无表决记录",
+      "notRunning": "该实例已结束，无法继续操作。",
+      "approver": "加签人",
+      "toNode": "回退到节点",
+      "comment": "审批意见",
+      "commentPlaceholder": "请输入审批意见（选填）",
+      "field": {
+        "title": "标题",
+        "defKey": "流程标识",
+        "status": "状态",
+        "current": "当前节点",
+        "bizType": "业务类型",
+        "businessKey": "业务键",
+        "vars": "流程变量",
+        "votes": "表决",
+        "history": "流转记录"
+      },
+      "status": {
+        "running": "进行中",
+        "approved": "已通过",
+        "rejected": "已驳回",
+        "cancelled": "已取消"
+      },
+      "action": {
+        "approve": "通过",
+        "reject": "驳回",
+        "countersign": "加签",
+        "rollback": "回退",
+        "escalate": "升级"
+      },
+      "create": {
+        "def": "流程定义",
+        "defPlaceholder": "请选择流程定义",
+        "instTitle": "标题",
+        "bizType": "业务类型",
+        "businessKey": "业务键",
+        "vars": "流程变量（JSON）"
+      },
+      "validation": {
+        "defRequired": "请选择流程定义",
+        "titleRequired": "标题不能为空",
+        "varsInvalid": "流程变量不是合法的 JSON"
+      }
+    }
+  }
+}

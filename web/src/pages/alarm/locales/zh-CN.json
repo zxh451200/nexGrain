@@ -1,0 +1,123 @@
+{
+  "alarm": {
+    "menu": "告警",
+    "description": "告警规则与阈值管理，支持 AI 风险预评估、健康评分与规则干跑",
+    "searchPlaceholder": "搜索规则名称 / 监测指标 / 状态",
+    "empty": "暂无告警规则",
+    "action": {
+      "add": "新增告警规则",
+      "edit": "编辑告警规则",
+      "ack": "接单",
+      "resolve": "处置完成",
+      "dispose": "处置"
+    },
+    "confirm": {
+      "resolve": "确认「{{name}}」已处置完成并归档？归档后不再允许改动处置状态。"
+    },
+    "status": {
+      "open": "未处置",
+      "acked": "已接单",
+      "resolved": "已处置",
+      "hint": "处置状态由「接单 → 处置完成」逐级推进（open → acked → resolved），不在表单里直接修改。"
+    },
+    "metric": {
+      "temperature": "粮温",
+      "moisture": "水分",
+      "co2": "CO2 浓度",
+      "ph3": "磷化氢（PH₃）浓度",
+      "deviation": "数量账实偏差",
+      "door_event": "仓门异动",
+      "online_rate": "设备在线率",
+      "pest_count": "虫害计数",
+      "humidity": "相对湿度"
+    },
+    "field": {
+      "ruleName": "规则名称",
+      "level": "告警等级",
+      "metric": "监测指标",
+      "threshold": "阈值",
+      "status": "处置状态"
+    },
+    "validation": {
+      "ruleNameRequired": "规则名称不能为空"
+    },
+    "level": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "严重"
+    },
+    "ai": {
+      "button": "AI 预警评估",
+      "title": "AI 预警评估",
+      "description": "输入储藏环境读数，干跑评估霉变与虫害风险（只读，不落库）。",
+      "submit": "开始评估",
+      "overall": "综合等级",
+      "mold": "霉变风险",
+      "pest": "虫害风险",
+      "noFactors": "无风险因子",
+      "field": {
+        "temp": "粮温（℃）",
+        "moisture": "水分（%湿基）",
+        "co2": "CO2（ppm）",
+        "days": "储藏天数（天）",
+        "pestCount": "虫害计数",
+        "humidity": "相对湿度（%）"
+      },
+      "validation": {
+        "tempRequired": "请输入粮温",
+        "moistureRequired": "请输入水分",
+        "co2Required": "请输入 CO2 浓度",
+        "daysRequired": "请输入储藏天数",
+        "pestCountRequired": "请输入虫害计数",
+        "humidityInvalid": "请输入数字"
+      }
+    },
+    "health": {
+      "button": "粮情健康评分",
+      "title": "粮情健康综合评分",
+      "description": "输入储藏环境读数，给出 0-100 健康综合评分、各维度明细与处置建议（只读，不落库）。",
+      "submit": "开始评分",
+      "empty": "填写读数后点击「开始评分」查看结果。",
+      "score": "综合健康分",
+      "dimension": "维度明细",
+      "advice": "处置建议",
+      "dim": {
+        "temp": "粮温",
+        "moisture": "水分",
+        "co2": "CO2",
+        "pest": "虫害",
+        "humidity": "仓湿",
+        "age": "陈化（储藏天数）"
+      },
+      "grade": {
+        "excellent": "优",
+        "good": "良",
+        "fair": "中",
+        "poor": "差"
+      }
+    },
+    "dryRun": {
+      "button": "规则干跑",
+      "title": "规则干跑",
+      "description": "按规则条件对读数求值，验证规则是否命中（只读，不落库）。",
+      "submit": "开始干跑",
+      "field": {
+        "rule": "规则 JSON",
+        "readings": "读数 JSON"
+      },
+      "result": {
+        "matched": "命中结果",
+        "hit": "命中",
+        "miss": "未命中",
+        "level": "等级"
+      },
+      "validation": {
+        "ruleRequired": "请输入规则 JSON",
+        "readingsRequired": "请输入读数 JSON",
+        "ruleInvalid": "规则不是合法的 JSON，或缺少 conditions 数组",
+        "readingsInvalid": "读数不是合法的 JSON 对象"
+      }
+    }
+  }
+}

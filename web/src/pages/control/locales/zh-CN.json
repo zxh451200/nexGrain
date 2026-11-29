@@ -1,0 +1,67 @@
+{
+  "control": {
+    "menu": "智能控制",
+    "description": "管理智能控制指令（预留：仅登记与判定，不下发设备）",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "tab": {
+      "ledger": "控制台账",
+      "tasks": "下发任务"
+    },
+    "action": {
+      "add": "新增指令",
+      "edit": "编辑指令",
+      "issue": "下达指令",
+      "issueConfirm": "确认下达该控制指令？将登记指令并自动入队一条待下发的下发任务（P0 仅登记与模拟，不真操作设备）。",
+      "issueOk": "已入队一条下发任务"
+    },
+    "field": {
+      "name": "名称",
+      "kind": "类型",
+      "warehouse": "仓房",
+      "action": "动作",
+      "status": "状态",
+      "decision": "决策",
+      "decidedAt": "决策时间"
+    },
+    "validation": {
+      "nameRequired": "名称不能为空"
+    },
+    "tasks": {
+      "title": "下发任务",
+      "description": "控制指令的下发队列：手动下发、失败重试（P0 仅登记与模拟，不真正操作设备）",
+      "dispatchers": "采集器 / 下发器",
+      "dispatchersHint": "P0 为模拟下发：仅登记与记录，不真正下发设备。",
+      "dispatchDueHint": "到期下发已由调度器按间隔自动执行（默认每 5 分钟）；此处按钮为手动补跑一轮，单批最多 50 条，失败任务按退避自动重试（断点续传）。",
+      "statusAll": "全部状态",
+      "status": {
+        "pending": "待下发",
+        "sent": "已下发",
+        "ack": "已确认",
+        "failed": "失败"
+      },
+      "field": {
+        "control": "关联控制",
+        "warehouse": "仓房",
+        "action": "动作",
+        "status": "状态",
+        "attempts": "尝试次数",
+        "lastFeedback": "最近反馈码/信息",
+        "nextRetryAt": "下次重试时间",
+        "sentAt": "下发时间"
+      },
+      "action": {
+        "dispatch": "下发",
+        "retry": "重试",
+        "dispatchOk": "下发成功",
+        "queuedRetry": "已受理；下发失败将自动重试（断点续传）",
+        "dispatchDue": "手动补跑下发",
+        "dispatchDueOk": "已手动补跑一轮：单批最多 {{batch}} 条"
+      },
+      "filter": {
+        "controlIdPlaceholder": "按控制 ID 筛选"
+      },
+      "empty": "暂无下发任务"
+    }
+  }
+}
